@@ -89,7 +89,7 @@ export default function ConfirmDialog({
           animate={{ opacity: 1 }}
           exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-ink-solid/45 p-4 backdrop-blur-sm"
           onClick={() => !isLoading && onClose()}
           role="presentation"
         >
@@ -102,7 +102,7 @@ export default function ConfirmDialog({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: 8, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-md rounded-2xl border border-border/70 bg-card p-6 text-card-foreground shadow-xl"
+            className="w-full max-w-md rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-float sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start gap-4">
@@ -117,7 +117,7 @@ export default function ConfirmDialog({
               <div className="min-w-0">
                 <h2
                   id={titleId}
-                  className="text-lg font-semibold tracking-tight"
+                  className="font-display text-xl font-semibold tracking-tight"
                 >
                   {title}
                 </h2>
