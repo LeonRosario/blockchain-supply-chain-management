@@ -23,18 +23,25 @@ export default function DemoDataBanner({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-lg border px-4 py-3 text-sm',
+        'flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-sm',
         tone === 'warning'
-          ? 'border-amber-200 bg-amber-50 text-amber-900'
-          : 'border-blue-200 bg-blue-50 text-blue-900',
+          ? 'border-warning/15 bg-sun-soft text-warning'
+          : 'border-brand/20 bg-brand-soft/70 text-accent-foreground',
         className
       )}
       role="note"
     >
-      <Icon className="mt-0.5 h-4 w-4 shrink-0" />
-      <div>
-        <p className="font-semibold">{title}</p>
-        <div className="mt-0.5 opacity-90">
+      <span
+        className={cn(
+          'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
+          tone === 'warning' ? 'bg-sun/50 text-warning' : 'bg-brand/15 text-accent-foreground'
+        )}
+      >
+        <Icon className="h-4 w-4" />
+      </span>
+      <div className="min-w-0 pt-0.5">
+        <p className="font-display font-semibold">{title}</p>
+        <div className="mt-1 leading-relaxed opacity-90">
           {message ??
             'The backend is unavailable. These records are local sample data and are not blockchain-verified.'}
         </div>
