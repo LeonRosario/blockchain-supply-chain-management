@@ -254,7 +254,7 @@ export default function ProductForm({
 
   return (
     <Card className="mx-auto w-full max-w-4xl overflow-hidden">
-      <CardHeader className="border-b border-border/60 bg-gradient-to-r from-primary/[0.06] via-transparent to-teal-500/[0.05] pb-5">
+      <CardHeader className="border-b border-border/60 bg-gradient-to-r from-brand-soft/70 via-transparent to-sun-soft/60 pb-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-lg">
             {isEditing ? 'Edit product' : 'Register a product'}
@@ -282,9 +282,9 @@ export default function ProductForm({
                   className={cn(
                     'flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors',
                     current
-                      ? 'border-primary/30 bg-primary/[0.06]'
+                      ? 'border-brand/30 bg-brand-soft/60'
                       : complete
-                        ? 'border-border/70 bg-card/60 hover:border-primary/20'
+                        ? 'border-border/70 bg-card/60 hover:border-brand/25'
                         : 'border-border/50 bg-muted/20 opacity-60',
                     index < step && 'cursor-pointer'
                   )}
@@ -293,7 +293,7 @@ export default function ProductForm({
                     className={cn(
                       'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold',
                       current
-                        ? 'gradient-accent border-transparent text-white shadow-sm'
+                        ? 'border-transparent bg-brand text-primary-foreground shadow-sm'
                         : complete
                           ? 'border-success/30 bg-success/10 text-success'
                           : 'border-border bg-background text-muted-foreground'
@@ -586,7 +586,7 @@ export default function ProductForm({
                           'flex min-h-[104px] flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-4 text-center transition-colors',
                           imagePreview
                             ? 'border-success/30 bg-success/[0.04]'
-                            : 'border-border hover:border-primary/40 hover:bg-primary/[0.03]'
+                            : 'border-border hover:border-brand/40 hover:bg-brand-soft/40'
                         )}
                       >
                         <ImagePlus className="h-5 w-5 text-muted-foreground" />
@@ -610,7 +610,7 @@ export default function ProductForm({
                               setImagePreview(null);
                               handleChange('productImage', '');
                             }}
-                            className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-950/70 text-white transition-colors hover:bg-danger"
+                            className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white transition-colors hover:bg-danger"
                             aria-label="Remove product image"
                           >
                             <X className="h-3.5 w-3.5" />
@@ -707,7 +707,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-accent-foreground">
         <Icon className="h-5 w-5" />
       </span>
       <div>

@@ -37,3 +37,8 @@ export {
   DropdownMenuPortal,
   DropdownMenuSub,
 } from './dropdown-menu';
+export { default as GlyphPortal } from './glyph-portal';
+export type { GlyphPortalProps, GlyphPortalStyle } from './glyph-portal';
+// Import ParallaxScrolling directly on the landing route so GSAP and Lenis
+// stay out of the initial public bundle.
+export type { ParallaxScrollingProps, ParallaxLayer } from './parallax-scrolling';

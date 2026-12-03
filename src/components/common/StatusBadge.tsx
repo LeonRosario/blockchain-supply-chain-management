@@ -3,12 +3,12 @@ import { cn } from '@/utils';
 export type StatusTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'purple';
 
 const toneClasses: Record<StatusTone, string> = {
-  success: 'border-success/25 bg-success/10 text-success',
-  warning: 'border-warning/25 bg-warning/10 text-warning',
-  danger: 'border-danger/25 bg-danger/10 text-danger',
-  info: 'border-info/25 bg-info/10 text-info',
-  neutral: 'border-border bg-muted/60 text-muted-foreground',
-  purple: 'border-violet-500/25 bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  success: 'border-transparent bg-mint-soft text-success',
+  warning: 'border-transparent bg-sun-soft text-warning',
+  danger: 'border-transparent bg-danger/10 text-danger',
+  info: 'border-transparent bg-sky-soft text-info',
+  neutral: 'border-border bg-secondary text-muted-foreground',
+  purple: 'border-transparent bg-brand-soft text-accent-foreground',
 };
 
 interface StatusBadgeProps {
@@ -30,7 +30,7 @@ export default function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold tracking-[0.01em]',
         toneClasses[tone],
         className
       )}

@@ -123,32 +123,32 @@ export default function DashboardOverview() {
       title: 'Total Products',
       value: stats.totalProducts,
       icon: Package,
-      iconColor: 'text-blue-600 dark:text-blue-300',
-      bgColor: 'bg-blue-500/10',
+      iconColor: 'text-accent-foreground',
+      bgColor: 'bg-brand-soft',
       onClick: canManageOperations ? () => handleViewProducts() : undefined,
     },
     {
       title: 'In Transit',
       value: stats.inTransit,
       icon: Truck,
-      iconColor: 'text-violet-600 dark:text-violet-300',
-      bgColor: 'bg-violet-500/10',
+      iconColor: 'text-info',
+      bgColor: 'bg-sky-soft',
       onClick: canManageOperations ? () => handleViewProducts('in_transit') : undefined,
     },
     {
       title: 'Delivered',
       value: stats.delivered,
       icon: CheckCircle,
-      iconColor: 'text-emerald-600 dark:text-emerald-300',
-      bgColor: 'bg-emerald-500/10',
+      iconColor: 'text-success',
+      bgColor: 'bg-mint-soft',
       onClick: canManageOperations ? () => handleViewProducts('delivered') : undefined,
     },
     {
       title: 'Pending Shipments',
       value: stats.pendingShipments,
       icon: Clock,
-      iconColor: 'text-amber-600 dark:text-amber-300',
-      bgColor: 'bg-amber-500/10',
+      iconColor: 'text-warning',
+      bgColor: 'bg-sun-soft',
       onClick: canManageOperations ? () => handleViewProducts('active') : undefined,
     },
   ];
@@ -160,7 +160,7 @@ export default function DashboardOverview() {
             title: 'Add new product',
             description: 'Register a product in the supply chain',
             icon: Package,
-            iconClass: 'bg-blue-500/10 text-blue-600 dark:text-blue-300',
+            iconClass: 'bg-brand-soft text-accent-foreground',
             label: 'Create product',
             variant: 'default' as const,
             onClick: () => navigate('/dashboard/products/add'),
@@ -169,7 +169,7 @@ export default function DashboardOverview() {
             title: 'View shipments',
             description: 'Track products currently in transit',
             icon: Truck,
-            iconClass: 'bg-violet-500/10 text-violet-600 dark:text-violet-300',
+            iconClass: 'bg-sky-soft text-info',
             label: 'View shipments',
             variant: 'outline' as const,
             onClick: () => navigate('/shipments'),
@@ -180,7 +180,7 @@ export default function DashboardOverview() {
       title: 'Verify product',
       description: 'Scan a QR code and check authenticity',
       icon: ShieldCheck,
-      iconClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300',
+      iconClass: 'bg-mint-soft text-success',
       label: 'Verify product',
       variant: 'outline' as const,
       onClick: () => navigate('/blockchain/verify'),
@@ -191,7 +191,7 @@ export default function DashboardOverview() {
             title: 'Verification history',
             description: 'Review your previous product checks',
             icon: History,
-            iconClass: 'bg-slate-500/10 text-slate-600 dark:text-slate-300',
+            iconClass: 'bg-secondary text-muted-foreground',
             label: 'Open history',
             variant: 'outline' as const,
             onClick: () => navigate('/customer/history'),
@@ -210,7 +210,7 @@ export default function DashboardOverview() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="rounded-2xl border border-border/60 bg-card/60 p-5">
+            <div key={index} className="rounded-2xl border border-border bg-card p-5">
               <div className="flex items-start justify-between">
                 <div className="space-y-3">
                   <Skeleton className="h-3 w-24" />
@@ -223,7 +223,7 @@ export default function DashboardOverview() {
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {Array.from({ length: 2 }).map((_, index) => (
-            <div key={index} className="rounded-2xl border border-border/60 bg-card/60 p-6">
+            <div key={index} className="rounded-2xl border border-border bg-card p-6">
               <Skeleton className="mb-5 h-5 w-44" />
               <Skeleton className="h-64 w-full rounded-xl" />
             </div>
@@ -239,14 +239,24 @@ export default function DashboardOverview() {
       <FadeIn inView={false}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <div className="eyebrow flex items-center gap-2 text-muted-foreground">
+              <Sparkles className="h-3.5 w-3.5 text-warning" />
               Workspace overview
             </div>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-              {firstName ? `Welcome back, ${firstName}.` : 'Dashboard overview.'}
+            <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+              {firstName ? (
+                <>
+                  Welcome back,{' '}
+                  <span className="font-serif-accent font-normal text-brand">{firstName}.</span>
+                </>
+              ) : (
+                <>
+                  Dashboard{' '}
+                  <span className="font-serif-accent font-normal text-brand">overview.</span>
+                </>
+              )}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               Monitor your products, shipments, and verification activity at a glance.
             </p>
           </div>
@@ -288,7 +298,7 @@ export default function DashboardOverview() {
           <Card className="h-full">
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-accent-foreground">
                   <BarChart3 className="h-4 w-4" />
                 </span>
                 Product distribution
@@ -309,7 +319,7 @@ export default function DashboardOverview() {
           <Card className="h-full">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-base">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sun-soft text-warning">
                   <Clock className="h-4 w-4" />
                 </span>
                 Recent activity
@@ -350,12 +360,12 @@ export default function DashboardOverview() {
               <AnimatedCard key={action.title} glow className="p-5">
                 <div className="flex items-start gap-4">
                   <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${action.iconClass}`}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${action.iconClass}`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-semibold">{action.title}</h3>
+                    <h3 className="font-display font-semibold">{action.title}</h3>
                     <p className="mt-0.5 text-sm text-muted-foreground">
                       {action.description}
                     </p>
@@ -381,7 +391,7 @@ export default function DashboardOverview() {
           <Card>
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint-soft text-success">
                   <CheckCircle className="h-4 w-4" />
                 </span>
                 Product status summary
@@ -395,44 +405,40 @@ export default function DashboardOverview() {
                     status: 'active',
                     label: 'Active',
                     count: mockProducts.filter((p) => p.status === 'active').length,
-                    color: 'border-blue-500/20 bg-blue-500/[0.06] text-blue-700 dark:text-blue-300',
+                    color: 'border-brand/20 bg-brand-soft/60 text-accent-foreground',
                   },
                   {
                     status: 'in_transit',
                     label: 'In Transit',
                     count: mockProducts.filter((p) => p.status === 'in_transit').length,
-                    color:
-                      'border-violet-500/20 bg-violet-500/[0.06] text-violet-700 dark:text-violet-300',
+                    color: 'border-sky/30 bg-sky-soft/60 text-info',
                   },
                   {
                     status: 'delivered',
                     label: 'Delivered',
                     count: mockProducts.filter((p) => p.status === 'delivered').length,
-                    color:
-                      'border-emerald-500/20 bg-emerald-500/[0.06] text-emerald-700 dark:text-emerald-300',
+                    color: 'border-success/15 bg-mint-soft/60 text-success',
                   },
                   {
                     status: 'inactive',
                     label: 'Inactive',
                     count: mockProducts.filter((p) => p.status === 'inactive').length,
-                    color:
-                      'border-slate-500/20 bg-slate-500/[0.06] text-slate-600 dark:text-slate-300',
+                    color: 'border-border bg-secondary/70 text-muted-foreground',
                   },
                   {
                     status: 'recalled',
                     label: 'Recalled',
                     count: mockProducts.filter((p) => p.status === 'recalled').length,
-                    color:
-                      'border-red-500/20 bg-red-500/[0.06] text-red-700 dark:text-red-300',
+                    color: 'border-danger/15 bg-danger/10 text-danger',
                   },
                 ].map((item) => (
                   <button
                     key={item.status}
                     type="button"
-                    className={`group rounded-xl border p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-soft ${item.color}`}
+                    className={`group rounded-2xl border p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-soft ${item.color}`}
                     onClick={() => handleViewProducts(item.status)}
                   >
-                    <div className="text-2xl font-bold tabular-nums">{item.count}</div>
+                    <div className="font-display text-3xl font-semibold tabular-nums">{item.count}</div>
                     <div className="mt-0.5 flex items-center justify-between gap-1 text-xs font-medium">
                       {item.label}
                       <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />

@@ -73,7 +73,7 @@ export default function Timeline({
                 className={cn(
                   'absolute left-[11px] top-6 h-[calc(100%+0.5rem)] w-px',
                   completed
-                    ? 'bg-gradient-to-b from-primary/55 via-primary/30 to-primary/10'
+                    ? 'bg-gradient-to-b from-brand/60 via-brand/30 to-brand/10'
                     : 'bg-border'
                 )}
               />
@@ -92,14 +92,14 @@ export default function Timeline({
               className={cn(
                 'relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2',
                 completed
-                  ? 'gradient-accent border-transparent text-white shadow-[0_4px_14px_-4px_hsl(var(--primary)/0.7)]'
-                  : 'border-border bg-background text-muted-foreground'
+                  ? 'border-transparent bg-brand text-primary-foreground shadow-[0_4px_14px_-4px_hsl(var(--primary)/0.7)]'
+                  : 'border-border bg-card text-muted-foreground'
               )}
             >
               {isCurrent && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-primary/30 animate-pulse-ring"
+                  className="absolute inset-0 rounded-full bg-brand/30 animate-pulse-ring"
                 />
               )}
               {completed ? (
@@ -119,7 +119,7 @@ export default function Timeline({
                 >
                   {item.title}
                   {isCurrent && (
-                    <span className="ml-2 align-middle text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
+                    <span className="ml-2 align-middle font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-accent-foreground">
                       Next
                     </span>
                   )}

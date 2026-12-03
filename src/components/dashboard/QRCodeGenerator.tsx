@@ -182,7 +182,7 @@ export default function QRCodeGenerator({
       <CardContent className="space-y-4">
         {/* QR Code Display */}
         <div className="flex flex-col items-center gap-4">
-          <div className="bg-white p-4 rounded-lg border border-gray-200">
+          <div className="rounded-2xl border border-border bg-white p-4 shadow-soft">
             <QRCodeSVG
               value={qrData}
               size={size}
@@ -206,7 +206,7 @@ export default function QRCodeGenerator({
                 id="verificationUrl"
                 value={qrData}
                 readOnly
-                className="flex-1 bg-gray-50"
+                className="flex-1 bg-muted/40 font-mono text-xs"
               />
               <Button
                 variant="outline"
@@ -237,7 +237,7 @@ export default function QRCodeGenerator({
             </>
           ) : downloadSuccess ? (
             <>
-              <Check className="w-4 h-4 mr-2 text-green-500" />
+              <Check className="mr-2 h-4 w-4 text-success" />
               Downloaded!
             </>
           ) : (

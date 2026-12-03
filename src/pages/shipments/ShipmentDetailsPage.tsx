@@ -146,11 +146,11 @@ export default function ShipmentDetailsPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-8 w-1/3 rounded bg-muted" />
-        <div className="h-48 rounded-xl bg-muted" />
+        <div className="h-8 w-1/3 rounded-xl bg-muted" />
+        <div className="h-48 rounded-2xl bg-muted" />
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="h-80 rounded-xl bg-muted lg:col-span-2" />
-          <div className="h-80 rounded-xl bg-muted" />
+          <div className="h-80 rounded-2xl bg-muted lg:col-span-2" />
+          <div className="h-80 rounded-2xl bg-muted" />
         </div>
       </div>
     );
@@ -159,16 +159,20 @@ export default function ShipmentDetailsPage() {
   if (error || !shipment) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center gap-4">
+        <div className="flex items-start gap-3">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
+            className="mt-0.5 shrink-0 rounded-full"
             onClick={() => navigate('/shipments')}
             aria-label="Back to shipments"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-3xl font-bold tracking-tight">Shipment Details</h1>
+          <div>
+            <p className="eyebrow text-muted-foreground">Supply chain</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em]">Shipment details</h1>
+          </div>
         </div>
         <Card>
           <CardContent className="space-y-4 p-8 text-center">
@@ -191,17 +195,19 @@ export default function ShipmentDetailsPage() {
   if (isEditing) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center gap-4">
+        <div className="flex items-start gap-3">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
+            className="mt-0.5 shrink-0 rounded-full"
             onClick={() => setSearchParams({}, { replace: true })}
             aria-label="Cancel editing"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Edit Shipment</h1>
+            <p className="eyebrow text-muted-foreground">Shipment record</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em]">Edit shipment</h1>
             <p className="mt-1 font-mono text-sm text-muted-foreground">
               {shipment.trackingNumber}
             </p>
@@ -228,35 +234,37 @@ export default function ShipmentDetailsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
+            className="mt-0.5 shrink-0 rounded-full"
             onClick={() => navigate('/shipments')}
             aria-label="Back to shipments"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-mono text-2xl font-bold tracking-tight sm:text-3xl">
+            <p className="eyebrow text-muted-foreground">Shipment record</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <h1 className="font-mono text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
                 {shipment.trackingNumber}
               </h1>
               <span
                 className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                   statusMeta.tone === 'success'
-                    ? 'border-green-200 bg-green-100 text-green-800'
+                    ? 'border-mint/50 bg-mint-soft text-success'
                     : statusMeta.tone === 'warning'
-                      ? 'border-amber-200 bg-amber-100 text-amber-800'
+                      ? 'border-sun/60 bg-sun-soft text-warning'
                       : statusMeta.tone === 'danger'
-                        ? 'border-red-200 bg-red-100 text-red-800'
+                        ? 'border-danger/25 bg-danger/10 text-danger'
                         : statusMeta.tone === 'purple'
-                          ? 'border-violet-200 bg-violet-100 text-violet-800'
-                          : 'border-blue-200 bg-blue-100 text-blue-800'
+                          ? 'border-brand/40 bg-brand-soft text-accent-foreground'
+                          : 'border-sky/50 bg-sky-soft text-info'
                 }`}
               >
                 {statusMeta.label}
               </span>
               {source === 'demo' && (
-                <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                <span className="rounded-full border border-sun/60 bg-sun-soft px-2.5 py-0.5 text-xs font-semibold text-warning">
                   Demo record
                 </span>
               )}
@@ -342,7 +350,7 @@ export default function ShipmentDetailsPage() {
                 onChange={(event) =>
                   setSelectedStatus(event.target.value as ShipmentStatus | '')
                 }
-                className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 aria-label="Select new shipment status"
               >
                 <option value="">Select a new status</option>
@@ -365,7 +373,7 @@ export default function ShipmentDetailsPage() {
                 Apply status update
               </Button>
               {source === 'demo' && (
-                <p className="text-xs text-amber-700">
+                <p className="text-xs text-warning">
                   Demo mode: status changes are saved locally, not on-chain.
                 </p>
               )}
@@ -416,7 +424,7 @@ export default function ShipmentDetailsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                   <th className="px-3 py-2 font-medium">Product ID</th>
                   <th className="px-3 py-2 font-medium">Product</th>
                   <th className="px-3 py-2 font-medium">SKU</th>
@@ -425,7 +433,7 @@ export default function ShipmentDetailsPage() {
                   <th className="px-3 py-2 text-right font-medium">Line total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y">
+              <tbody className="divide-y divide-border/50">
                 {shipment.items.map((item) => (
                   <tr key={`${item.productId}-${item.sku ?? ''}`}>
                     <td className="px-3 py-3 font-mono text-xs">{item.productId}</td>
@@ -468,7 +476,7 @@ export default function ShipmentDetailsPage() {
             <CardTitle>Route details</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex flex-col gap-2 rounded-lg border bg-muted/30 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-cream/50 p-4 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">From</p>
                 <p className="truncate font-medium">{shipment.origin}</p>
@@ -496,7 +504,7 @@ export default function ShipmentDetailsPage() {
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
                   Shipment hash returned by the backend
                 </p>
-                <p className="break-all rounded-md bg-muted p-3 font-mono text-xs">
+                <p className="break-all rounded-xl border border-border/60 bg-muted/40 p-3 font-mono text-xs">
                   {shipment.blockchainHash}
                 </p>
                 <p className="text-xs text-muted-foreground">
@@ -505,7 +513,7 @@ export default function ShipmentDetailsPage() {
                 </p>
               </div>
             ) : (
-              <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+              <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-4 text-sm text-muted-foreground">
                 No blockchain transaction reference is available for this shipment.
                 {source === 'demo' && ' Demo shipments are never submitted on-chain.'}
               </div>
@@ -528,7 +536,7 @@ export default function ShipmentDetailsPage() {
               ?
             </p>
             {source === 'demo' && (
-              <p className="text-amber-700">
+              <p className="text-warning">
                 This updates the local demo database only. It will not create a blockchain
                 transaction.
               </p>

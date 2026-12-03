@@ -75,24 +75,24 @@ export default function PublicVerificationPage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-background">
-      <section className="relative overflow-hidden border-b border-white/10 bg-[hsl(222_47%_7%)] px-4 py-12 text-white sm:py-16">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#120a0b] px-4 py-12 text-white sm:py-16">
         <div
           aria-hidden="true"
           className="surface-grid pointer-events-none absolute inset-0 opacity-20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-primary/20 blur-3xl"
+          className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-brand/25 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl"
+          className="pointer-events-none absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-lime/10 blur-3xl"
         />
         <div className="relative mx-auto max-w-4xl text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] text-teal-300">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] text-lime">
             <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-5 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             Verify a product
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base">
@@ -154,10 +154,10 @@ export default function PublicVerificationPage() {
           {isVerifying && (
             <Card className="animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
               <CardContent className="flex flex-col items-center justify-center gap-3 p-10 text-center">
-                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-accent-foreground">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-2xl border border-primary/30 animate-pulse-ring"
+                    className="absolute inset-0 rounded-2xl border border-brand/30 animate-pulse-ring"
                   />
                   <Loader2 className="h-8 w-8 animate-spin" />
                 </div>
@@ -172,7 +172,7 @@ export default function PublicVerificationPage() {
           {!isVerifying && result && <VerificationResultCard result={result} />}
 
           {!isVerifying && !result && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="rounded-xl border border-sun/60 bg-sun-soft p-4 text-sm text-warning">
               <p className="flex items-start gap-2">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
@@ -189,7 +189,7 @@ export default function PublicVerificationPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <Card>
             <CardContent className="p-5">
-              <LockKeyhole className="h-5 w-5 text-primary" />
+              <LockKeyhole className="h-5 w-5 text-accent-foreground" />
               <h2 className="mt-2 font-semibold">Public verification</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Verification is available without signing in. Account holders can review
@@ -205,7 +205,7 @@ export default function PublicVerificationPage() {
           </Card>
           <Card>
             <CardContent className="p-5">
-              <ShieldCheck className="h-5 w-5 text-primary" />
+              <ShieldCheck className="h-5 w-5 text-accent-foreground" />
               <h2 className="mt-2 font-semibold">How results are determined</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 A product is marked verified only when the backend explicitly returns an

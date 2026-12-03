@@ -36,20 +36,20 @@ export default function DeleteConfirmationModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
-      <Card className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-solid/45 p-4 backdrop-blur-sm" onClick={onClose}>
+      <Card className="w-full max-w-md rounded-3xl shadow-float" onClick={(e) => e.stopPropagation()}>
         <CardHeader className={showSuccess ? 'text-center' : ''}>
           {showSuccess ? (
             <>
-              <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                <CheckCircle className="w-6 h-6 text-green-600" />
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-mint-soft ring-1 ring-inset ring-mint/30">
+                <CheckCircle className="h-6 w-6 text-success" />
               </div>
               <CardTitle className="text-lg">Product Deleted</CardTitle>
             </>
           ) : (
             <>
-              <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-                <AlertTriangle className="w-6 h-6 text-red-600" />
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-danger/10 ring-1 ring-inset ring-danger/20">
+                <AlertTriangle className="h-6 w-6 text-danger" />
               </div>
               <CardTitle className="text-lg">Delete Product</CardTitle>
             </>
@@ -68,8 +68,8 @@ export default function DeleteConfirmationModal({
               <p className="text-sm text-muted-foreground mb-4">
                 Product ID: <code className="font-mono">{productId}</code>
               </p>
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200">
-                <p className="text-sm text-red-800">
+              <div className="rounded-xl border border-danger/25 bg-danger/10 p-3">
+                <p className="text-sm text-danger">
                   This action cannot be undone. All associated data will be permanently removed.
                 </p>
               </div>
@@ -82,12 +82,12 @@ export default function DeleteConfirmationModal({
                   value={confirmText}
                   onChange={(e) => setConfirmText(e.target.value)}
                   placeholder={productId}
-                  className={confirmText && !isConfirmValid ? 'border-red-500 focus:border-red-500' : isConfirmValid ? 'border-green-500 focus:border-green-500' : ''}
+                  className={confirmText && !isConfirmValid ? 'border-danger focus-visible:border-danger focus-visible:ring-danger/20' : isConfirmValid ? 'border-success focus-visible:border-success focus-visible:ring-success/20' : ''}
                   disabled={isLoading || showSuccess}
                   autoFocus
                 />
                 {confirmText && !isConfirmValid && (
-                  <p className="text-sm text-red-500">Product ID does not match</p>
+                  <p className="text-sm font-medium text-danger">Product ID does not match</p>
                 )}
               </div>
             </>

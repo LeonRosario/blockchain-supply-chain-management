@@ -110,7 +110,7 @@ export default function Modal({
           animate={{ opacity: 1 }}
           exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-ink-solid/45 p-4 backdrop-blur-sm"
           onClick={onClose}
           role="presentation"
         >
@@ -128,14 +128,14 @@ export default function Modal({
             exit={reduce ? undefined : { opacity: 0, y: 10, scale: 0.99 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card text-card-foreground shadow-xl outline-none',
+              'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-float outline-none',
               sizes[size]
             )}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-border/60 px-5 py-4">
+            <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
               <div className="min-w-0">
-                <h2 id={titleId} className="text-lg font-semibold tracking-tight">
+                <h2 id={titleId} className="font-display text-xl font-semibold tracking-tight">
                   {title}
                 </h2>
                 {description && (
@@ -157,11 +157,11 @@ export default function Modal({
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto overscroll-contain p-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6">
               {children}
             </div>
             {footer && (
-              <div className="border-t border-border/60 bg-muted/20 px-5 py-4">
+              <div className="border-t border-border bg-cream/70 px-5 py-4 sm:px-6">
                 {footer}
               </div>
             )}

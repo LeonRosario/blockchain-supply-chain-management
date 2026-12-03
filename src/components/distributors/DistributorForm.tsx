@@ -16,7 +16,7 @@ interface DistributorFormProps {
 }
 
 const selectClass =
-  'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50';
+  'flex h-11 w-full rounded-xl border border-input bg-card px-3.5 py-2 text-sm text-foreground shadow-[0_1px_2px_rgb(18_10_11_/_0.03)] transition-[border-color,box-shadow] focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50';
 
 export default function DistributorForm({
   initialDistributor,
@@ -162,7 +162,7 @@ export default function DistributorForm({
         </div>
       </div>
 
-      <div className="space-y-3 rounded-lg border p-4">
+      <div className="space-y-3 rounded-xl border border-border/70 bg-muted/20 p-4">
         <h3 className="text-sm font-semibold">Address</h3>
         <div className="space-y-1.5">
           <Label htmlFor="distributor-address">Street address *</Label>
@@ -237,7 +237,7 @@ export default function DistributorForm({
         />
       </div>
 
-      <div className="flex justify-end gap-2 border-t pt-4">
+      <div className="flex justify-end gap-2 border-t border-border/60 pt-4">
         <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
           <X className="mr-2 h-4 w-4" />
           Cancel

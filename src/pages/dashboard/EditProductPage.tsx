@@ -66,8 +66,8 @@ export default function EditProductPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-8 w-1/4 bg-gray-200 rounded" />
-        <div className="h-64 bg-gray-100 rounded" />
+        <div className="h-8 w-1/4 rounded-xl bg-muted" />
+        <div className="h-64 rounded-2xl bg-muted" />
       </div>
     );
   }
@@ -75,12 +75,13 @@ export default function EditProductPage() {
   if (error && !product) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={handleCancel}>
-            <ArrowLeft className="w-4 h-4" />
+        <div className="flex items-start gap-3">
+          <Button variant="outline" size="icon" className="mt-0.5 shrink-0 rounded-full" onClick={handleCancel} aria-label="Back to products">
+            <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Edit Product</h1>
+            <p className="eyebrow text-muted-foreground">Catalog</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em]">Edit product</h1>
           </div>
         </div>
         <Alert variant="destructive">
@@ -99,14 +100,15 @@ export default function EditProductPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={handleCancel}>
-            <ArrowLeft className="w-4 h-4" />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex items-start gap-3">
+          <Button variant="outline" size="icon" className="mt-0.5 shrink-0 rounded-full" onClick={handleCancel} aria-label="Back to products">
+            <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Edit Product</h1>
-            <p className="mt-1 text-muted-foreground">
+            <p className="eyebrow text-muted-foreground">Catalog</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Edit product</h1>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
               Update product information in the supply chain management system.
             </p>
           </div>

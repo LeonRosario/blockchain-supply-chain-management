@@ -28,6 +28,7 @@ import {
   ConfirmDialog,
   ErrorMessage,
   InfoField,
+  PageHeader,
 } from '@/components/common';
 import userService from '@/services/user.service';
 import {
@@ -110,7 +111,7 @@ function ToggleRow({
   onChange,
 }: ToggleRowProps) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-lg border p-4">
+    <div className="flex items-start justify-between gap-4 rounded-xl border border-border/70 bg-cream/40 p-4 transition-colors hover:border-brand/25">
       <div className="min-w-0">
         <p className="text-sm font-medium">{title}</p>
         <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
@@ -123,8 +124,8 @@ function ToggleRow({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
-          'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-          checked ? 'bg-primary' : 'bg-muted-foreground/30'
+          'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
+          checked ? 'bg-brand' : 'bg-muted-foreground/30'
         )}
       >
         <span
@@ -330,12 +331,11 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-        <p className="mt-1 text-muted-foreground">
-          Manage your profile, security, and application preferences.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Workspace"
+        title="Settings"
+        description="Manage your profile, security, and application preferences."
+      />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -401,7 +401,7 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-                <div className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900">
+                <div className="rounded-xl border border-sky/50 bg-sky-soft px-4 py-3 text-xs leading-relaxed text-foreground">
                   Profile changes are saved through the user service. If no backend is
                   connected, changes are persisted locally for this browser and the page
                   will label the result as demo-only.
@@ -432,7 +432,7 @@ export default function SettingsPage() {
               <form onSubmit={changePassword} className="space-y-4">
                 {passwordError && <ErrorMessage message={passwordError} />}
 
-                <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                <div className="flex items-start gap-2 rounded-xl border border-sun/60 bg-sun-soft px-4 py-3 text-xs leading-relaxed text-warning">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
                   <p>
                     Password changes require a live authentication backend. In demo
@@ -536,7 +536,7 @@ export default function SettingsPage() {
                   }
                 />
               ))}
-              <div className="flex justify-end border-t pt-4">
+              <div className="flex justify-end border-t border-border/60 pt-4">
                 <Button onClick={saveNotifications} disabled={isSavingNotifications}>
                   <Save className="mr-2 h-4 w-4" />
                   Save notifications
@@ -567,9 +567,9 @@ export default function SettingsPage() {
                         type="button"
                         onClick={() => chooseTheme(option.value)}
                         className={cn(
-                          'flex flex-col items-center gap-1.5 rounded-lg border p-3 text-xs font-medium transition-colors',
+                          'flex flex-col items-center gap-1.5 rounded-xl border p-3 text-xs font-medium transition-all',
                           active
-                            ? 'border-primary bg-primary/5 text-primary'
+                            ? 'border-brand bg-brand-soft text-accent-foreground'
                             : 'hover:bg-muted'
                         )}
                         aria-pressed={active}
@@ -597,7 +597,7 @@ export default function SettingsPage() {
                       language: event.target.value,
                     }))
                   }
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="flex h-10 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 >
                   <option value="en-US">English (United States)</option>
                   <option value="en-GB">English (United Kingdom)</option>
@@ -672,9 +672,9 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-amber-200">
+          <Card className="border-sun/60 bg-sun-soft/30">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-amber-900">
+              <CardTitle className="flex items-center gap-2 text-warning">
                 <DatabaseBackup className="h-5 w-5" />
                 Local demo data
               </CardTitle>
@@ -686,7 +686,7 @@ export default function SettingsPage() {
               </p>
               <Button
                 variant="outline"
-                className="w-full border-amber-300 text-amber-900 hover:bg-amber-50"
+                className="w-full border-sun/70 text-warning hover:bg-sun-soft"
                 onClick={() => setIsResetOpen(true)}
               >
                 Reset demo database

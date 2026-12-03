@@ -27,6 +27,7 @@ import {
   ErrorMessage,
   InfoField,
   Modal,
+  PageHeader,
   SearchInput,
   StatusBadge,
   TableSkeleton,
@@ -333,24 +334,23 @@ export default function OwnershipTransfersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Ownership Transfers</h1>
-          <p className="mt-1 text-muted-foreground">
-            Record product ownership changes and review the transfer history.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={exportCsv}>
-            <Download className="mr-2 h-4 w-4" />
-            Export CSV
-          </Button>
-          <Button onClick={openForm}>
-            <Plus className="mr-2 h-4 w-4" />
-            New transfer
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Supply chain"
+        title="Ownership transfers"
+        description="Record product ownership changes and review the transfer history."
+        actions={
+          <>
+            <Button variant="outline" onClick={exportCsv}>
+              <Download className="mr-2 h-4 w-4" />
+              Export CSV
+            </Button>
+            <Button onClick={openForm}>
+              <Plus className="mr-2 h-4 w-4" />
+              New transfer
+            </Button>
+          </>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -371,29 +371,29 @@ export default function OwnershipTransfersPage() {
           title="Ownership records"
           value={stats.total}
           icon={Repeat2}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="Blockchain confirmed"
           value={stats.confirmed}
           icon={ShieldCheck}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
         <StatsCard
           title="Demo-only records"
           value={stats.demo}
           icon={ShieldQuestion}
-          iconColor="text-amber-600"
-          bgColor="bg-amber-50"
+          iconColor="text-warning"
+          bgColor="bg-sun-soft"
         />
         <StatsCard
           title="Awaiting confirmation"
           value={stats.pending}
           icon={Clock}
-          iconColor="text-violet-600"
-          bgColor="bg-violet-50"
+          iconColor="text-accent-foreground"
+          bgColor="bg-brand-soft"
         />
       </div>
 
@@ -414,7 +414,7 @@ export default function OwnershipTransfersPage() {
                 onChange={(event) =>
                   setStatus(event.target.value as OwnershipTransferStatus | 'all')
                 }
-                className="h-9 rounded-md border bg-background px-3 text-sm"
+                className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 aria-label="Filter ownership records by status"
               >
                 <option value="all">All statuses</option>
@@ -469,7 +469,7 @@ export default function OwnershipTransfersPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                       <th className="px-3 py-3 font-medium">Product</th>
                       <th className="px-3 py-3 font-medium">Ownership change</th>
                       <th className="px-3 py-3 font-medium">Date</th>
@@ -478,11 +478,11 @@ export default function OwnershipTransfersPage() {
                       <th className="px-3 py-3 font-medium">Reference</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y">
+                  <tbody className="divide-y divide-border/50">
                     {filteredTransfers.map((transfer) => {
                       const meta = getOwnershipStatusMeta(transfer.status);
                       return (
-                        <tr key={transfer.id} className="hover:bg-muted/40">
+                        <tr key={transfer.id} className="hover:bg-brand-soft/25">
                           <td className="px-3 py-3">
                             <p className="font-medium">{transfer.productName}</p>
                             <p className="font-mono text-xs text-muted-foreground">
@@ -511,7 +511,7 @@ export default function OwnershipTransfersPage() {
                                 {shortHash(transfer.transactionHash)}
                               </span>
                             ) : transfer.status === 'demo' ? (
-                              <span className="text-amber-700">Local demo record</span>
+                              <span className="text-warning">Local demo record</span>
                             ) : (
                               '—'
                             )}
@@ -538,7 +538,7 @@ export default function OwnershipTransfersPage() {
               items={timelineEntries}
               emptyMessage="No ownership events have been recorded yet."
             />
-            <p className="mt-4 border-t pt-3 text-xs text-muted-foreground">
+            <p className="mt-4 border-t border-border/60 pt-3 text-xs text-muted-foreground">
               Only records marked “Blockchain confirmed” were confirmed by a backend
               blockchain service. Demo records are local samples.
             </p>
@@ -566,7 +566,7 @@ export default function OwnershipTransfersPage() {
                 }));
                 setFormErrors((current) => ({ ...current, productId: '', newOwner: '' }));
               }}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="flex h-10 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               disabled={isSubmitting}
             >
               <option value="">Select product</option>
@@ -583,13 +583,13 @@ export default function OwnershipTransfersPage() {
 
           <div className="space-y-1.5">
             <Label>Current owner</Label>
-            <div className="flex h-9 items-center rounded-md border bg-muted/40 px-3 text-sm font-medium">
+            <div className="flex h-10 items-center rounded-xl border border-border/70 bg-muted/30 px-3 text-sm font-medium">
               {ownerLoading
                 ? 'Checking current owner…'
                 : currentOwner || 'Select a product first'}
             </div>
             {ownerIsDemo && currentOwner && (
-              <p className="text-xs text-amber-700">
+              <p className="text-xs text-warning">
                 Current owner derived from demo ownership records.
               </p>
             )}
@@ -667,11 +667,11 @@ export default function OwnershipTransfersPage() {
           <InfoField
             label="Important"
             value="Ownership is only blockchain-confirmed when the backend returns a confirmed on-chain result. If the backend is unavailable, this transfer is stored as a demo record only."
-            className="border-amber-200 bg-amber-50 text-amber-900"
+            className="border-sun/60 bg-sun-soft text-warning"
             valueClassName="font-normal"
           />
 
-          <div className="flex justify-end gap-2 border-t pt-4">
+          <div className="flex justify-end gap-2 border-t border-border/60 pt-4">
             <Button
               type="button"
               variant="outline"
@@ -700,7 +700,7 @@ export default function OwnershipTransfersPage() {
                 {formatDateTime(pendingPayload.transferDate)}?
               </p>
               {source === 'demo' && (
-                <p className="rounded-md border border-amber-200 bg-amber-50 p-2 text-amber-800">
+                <p className="rounded-xl border border-sun/60 bg-sun-soft p-2 text-warning">
                   No blockchain service is connected. This transfer will be saved as a
                   local demo record and will NOT be blockchain-confirmed.
                 </p>

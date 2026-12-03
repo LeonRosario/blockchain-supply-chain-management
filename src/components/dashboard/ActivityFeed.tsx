@@ -29,10 +29,10 @@ const statusConfig: Record<ProductStatus, { label: string; tone: StatusTone }> =
 };
 
 const activityIcons = {
-  created: { icon: Package, color: 'text-info', bg: 'bg-info/10' },
-  updated: { icon: AlertCircle, color: 'text-warning', bg: 'bg-warning/10' },
-  shipped: { icon: Truck, color: 'text-transit', bg: 'bg-transit/10' },
-  delivered: { icon: CheckCircle, color: 'text-success', bg: 'bg-success/10' },
+  created: { icon: Package, color: 'text-info', bg: 'bg-sky-soft' },
+  updated: { icon: AlertCircle, color: 'text-warning', bg: 'bg-sun-soft' },
+  shipped: { icon: Truck, color: 'text-accent-foreground', bg: 'bg-brand-soft' },
+  delivered: { icon: CheckCircle, color: 'text-success', bg: 'bg-mint-soft' },
   recalled: { icon: AlertCircle, color: 'text-danger', bg: 'bg-danger/10' },
 };
 
@@ -56,12 +56,12 @@ export default function ActivityFeed({
 
   if (displayActivities.length === 0) {
     return (
-      <div className={cn('p-5 sm:p-6', showHeader && 'rounded-xl border border-border/60')}>
+      <div className={cn('p-5 sm:p-6', showHeader && 'rounded-2xl border border-border')}>
         {showHeader && (
           <div className="mb-4 flex items-center justify-between">
             <h3 className="text-lg font-semibold">{title}</h3>
             {showViewAll && onViewAll && (
-              <button className="text-sm text-primary hover:underline" onClick={onViewAll}>
+              <button className="text-sm text-accent-foreground hover:underline" onClick={onViewAll}>
                 View all
               </button>
             )}
@@ -75,13 +75,13 @@ export default function ActivityFeed({
   }
 
   return (
-    <div className={cn('p-5 sm:p-6', showHeader && 'rounded-xl border border-border/60')}>
+    <div className={cn('p-5 sm:p-6', showHeader && 'rounded-2xl border border-border')}>
       {showHeader && (
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold">{title}</h3>
           {showViewAll && onViewAll && (
             <button
-              className="text-sm font-medium text-primary transition-colors hover:text-primary/80"
+              className="text-sm font-medium text-accent-foreground transition-colors hover:text-accent-foreground/80"
               onClick={onViewAll}
             >
               View all
@@ -102,7 +102,7 @@ export default function ActivityFeed({
           return (
             <StaggerItem key={activity.id}>
               <div className="group flex items-start gap-3.5 rounded-xl p-2.5 transition-colors hover:bg-accent/50">
-                <div className={cn('mt-0.5 shrink-0 rounded-xl p-2 ring-1 ring-inset ring-border/40', iconConfig.bg)}>
+                <div className={cn('mt-0.5 shrink-0 rounded-xl p-2 ring-1 ring-inset ring-ink/5', iconConfig.bg)}>
                   <Icon className={cn('h-4 w-4', iconConfig.color)} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">

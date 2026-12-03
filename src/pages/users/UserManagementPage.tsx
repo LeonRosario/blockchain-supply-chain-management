@@ -27,6 +27,7 @@ import {
   EmptyState,
   ErrorMessage,
   Modal,
+  PageHeader,
   Pagination,
   SearchInput,
   StatusBadge,
@@ -281,18 +282,17 @@ export default function UserManagementPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">User Management</h1>
-          <p className="mt-1 text-muted-foreground">
-            Review accounts, assign roles, and manage access status.
-          </p>
-        </div>
-        <Button variant="outline" onClick={load} disabled={isLoading}>
-          <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-          Refresh users
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Administration"
+        title="User Management"
+        description="Review accounts, assign roles, and manage access status."
+        actions={
+          <Button variant="outline" onClick={load} disabled={isLoading}>
+            <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh users
+          </Button>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -306,29 +306,29 @@ export default function UserManagementPage() {
           title="Total accounts"
           value={stats.total}
           icon={Users}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="Active accounts"
           value={stats.active}
           icon={UserCheck}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
         <StatsCard
           title="Suspended accounts"
           value={stats.suspended}
           icon={UserX}
-          iconColor="text-red-600"
-          bgColor="bg-red-50"
+          iconColor="text-danger"
+          bgColor="bg-danger/10"
         />
         <StatsCard
           title="Administrators"
           value={stats.admins}
           icon={ShieldCheck}
-          iconColor="text-violet-600"
-          bgColor="bg-violet-50"
+          iconColor="text-accent-foreground"
+          bgColor="bg-brand-soft"
         />
       </div>
 
@@ -360,7 +360,7 @@ export default function UserManagementPage() {
                 setRole(event.target.value as UserRole | 'all');
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter users by role"
             >
               <option value="all">All roles</option>
@@ -376,7 +376,7 @@ export default function UserManagementPage() {
                 setStatus(event.target.value as UserStatus | 'all');
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter users by status"
             >
               <option value="all">All statuses</option>
@@ -420,7 +420,7 @@ export default function UserManagementPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">User</th>
                     <th className="px-3 py-3 font-medium">Role</th>
                     <th className="px-3 py-3 font-medium">Department</th>
@@ -430,15 +430,15 @@ export default function UserManagementPage() {
                     <th className="px-3 py-3 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {visibleUsers.map((record) => {
                     const statusMeta = getUserStatusMeta(record.status);
                     const isSelf = isCurrentUserRecord(record);
                     return (
-                      <tr key={record.id} className="hover:bg-muted/40">
+                      <tr key={record.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-accent-foreground ring-1 ring-inset ring-brand/15">
                               {initials(record.name) || <UserRound className="h-4 w-4" />}
                             </div>
                             <div className="min-w-0">
@@ -539,7 +539,7 @@ export default function UserManagementPage() {
             {formError && <ErrorMessage message={formError} />}
 
             {editingSelf && (
-              <p className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900">
+              <p className="rounded-xl border border-sky/50 bg-sky-soft px-4 py-3 text-xs leading-relaxed text-foreground">
                 You are editing your own account. Name, email, and role changes are
                 applied to your current session immediately.
               </p>
@@ -586,7 +586,7 @@ export default function UserManagementPage() {
                       role: event.target.value as UserRole,
                     }))
                   }
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="flex h-10 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                   disabled={isSaving}
                 >
                   {USER_ROLES.map((option) => (
@@ -607,7 +607,7 @@ export default function UserManagementPage() {
                       status: event.target.value as UserStatus,
                     }))
                   }
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="flex h-10 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                   disabled={isSaving}
                 >
                   {USER_STATUSES.map((option) => (
@@ -648,20 +648,20 @@ export default function UserManagementPage() {
             </div>
 
             {roleWillChange && (
-              <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <p className="rounded-xl border border-sun/60 bg-sun-soft px-4 py-3 text-xs leading-relaxed text-warning">
                 Changing your own role may remove access to administrator pages. Make
                 sure another administrator can restore access if needed.
               </p>
             )}
 
             {source === 'demo' && (
-              <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <p className="rounded-xl border border-sun/60 bg-sun-soft px-4 py-3 text-xs leading-relaxed text-warning">
                 Demo mode: this change is stored in the local demo database only. It does
                 not modify a real account or send a verification transaction.
               </p>
             )}
 
-            <div className="flex justify-end gap-2 border-t pt-4">
+            <div className="flex justify-end gap-2 border-t border-border/60 pt-4">
               <Button
                 type="button"
                 variant="outline"

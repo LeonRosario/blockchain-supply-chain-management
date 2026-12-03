@@ -40,7 +40,7 @@ interface ShipmentFormProps {
 }
 
 const selectClass =
-  'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50';
+  'flex h-11 w-full rounded-xl border border-input bg-card px-3.5 py-2 text-sm text-foreground shadow-[0_1px_2px_rgb(18_10_11_/_0.03)] transition-[border-color,box-shadow] focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50';
 
 let itemCounter = 0;
 function nextItemKey(): string {
@@ -263,26 +263,34 @@ export default function ShipmentForm({
         <CardContent className="space-y-6">
           {submitError && <ErrorMessage message={submitError} />}
 
-          <div className="grid gap-4 rounded-lg border bg-muted/30 p-4 sm:grid-cols-3">
+          <div className="grid gap-4 rounded-xl border border-border/70 bg-muted/20 p-4 sm:grid-cols-3">
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Shipment ID</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                Shipment ID
+              </p>
               <p className="mt-1 font-mono text-sm font-medium">
                 {initialShipment?.trackingNumber ?? 'Generated automatically'}
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Line items</p>
-              <p className="mt-1 text-sm font-medium">{items.length}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                Line items
+              </p>
+              <p className="mt-1 font-display text-lg font-semibold">{items.length}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Total units</p>
-              <p className="mt-1 text-sm font-medium">{totalUnits.toLocaleString()}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                Total units
+              </p>
+              <p className="mt-1 font-display text-lg font-semibold">
+                {totalUnits.toLocaleString()}
+              </p>
             </div>
           </div>
 
           <section className="space-y-4">
-            <h3 className="border-b pb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Route & assignment
+            <h3 className="border-b border-border/60 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              Route &amp; assignment
             </h3>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-1.5">
@@ -393,16 +401,16 @@ export default function ShipmentForm({
               </div>
             </div>
             {catalogIsDemo && (
-              <p className="text-xs text-amber-700">
+              <p className="text-xs text-warning">
                 Product catalog: sample data (product API unavailable).
               </p>
             )}
           </section>
 
           <section className="space-y-3">
-            <div className="flex items-center justify-between border-b pb-2">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Products & quantities
+            <div className="flex items-center justify-between border-b border-border/60 pb-2">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                Products &amp; quantities
               </h3>
               <Button type="button" variant="outline" size="sm" onClick={addItem}>
                 <Plus className="mr-1 h-4 w-4" />
@@ -416,7 +424,7 @@ export default function ShipmentForm({
                 return (
                   <div
                     key={item.key}
-                    className="grid gap-3 rounded-lg border p-3 sm:grid-cols-[1fr_120px_120px_40px] sm:items-end"
+                    className="grid gap-3 rounded-xl border border-border/70 bg-card/50 p-3 sm:grid-cols-[1fr_120px_120px_40px] sm:items-end"
                   >
                     <div className="space-y-1.5">
                       <Label htmlFor={`product-${item.key}`}>

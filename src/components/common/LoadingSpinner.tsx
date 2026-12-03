@@ -24,7 +24,7 @@ export default function GlobalSpinner({
         fullScreen && 'fixed inset-0 z-[9999] bg-background'
       )}
     >
-      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      <Loader2 className="h-8 w-8 animate-spin text-accent-foreground" />
       <span className="text-sm text-muted-foreground">{label}</span>
     </div>
   );

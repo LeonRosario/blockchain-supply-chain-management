@@ -69,7 +69,7 @@ export default function ShipmentProgress({ status }: ShipmentProgressProps) {
             status === 'cancelled'
               ? 'bg-danger'
               : status === 'returned'
-                ? 'bg-slate-500'
+                ? 'bg-muted-foreground'
                 : 'gradient-accent'
           )}
         />
@@ -100,7 +100,7 @@ export default function ShipmentProgress({ status }: ShipmentProgressProps) {
                   style={{ transformOrigin: 'left' }}
                   className={cn(
                     'absolute left-1/2 top-4 h-0.5 w-full',
-                    connectorComplete ? 'bg-primary/60' : 'bg-border'
+                    connectorComplete ? 'bg-brand/60' : 'bg-border'
                   )}
                 />
               )}
@@ -109,15 +109,15 @@ export default function ShipmentProgress({ status }: ShipmentProgressProps) {
                 className={cn(
                   'relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors duration-300',
                   completed
-                    ? 'gradient-accent border-transparent text-white shadow-[0_4px_16px_-6px_hsl(var(--primary)/0.8)]'
+                    ? 'border-transparent bg-brand text-primary-foreground shadow-[0_4px_16px_-6px_hsl(var(--primary)/0.8)]'
                     : 'border-border bg-background text-muted-foreground',
-                  current && 'ring-4 ring-primary/15'
+                  current && 'ring-4 ring-brand/15'
                 )}
               >
                 {current && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-primary/30 animate-pulse-ring"
+                    className="absolute inset-0 rounded-full bg-brand/30 animate-pulse-ring"
                   />
                 )}
                 <span className="relative z-10">
@@ -133,7 +133,7 @@ export default function ShipmentProgress({ status }: ShipmentProgressProps) {
                 className={cn(
                   'text-[11px] font-medium leading-tight sm:text-xs',
                   completed ? 'text-foreground' : 'text-muted-foreground',
-                  current && 'text-primary'
+                  current && 'text-accent-foreground'
                 )}
               >
                 {SHIPMENT_STAGE_LABELS[stage]}

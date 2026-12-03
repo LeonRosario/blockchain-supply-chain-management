@@ -13,7 +13,7 @@ export default function RouteFallback() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="rounded-2xl border border-border/60 bg-card/60 p-5">
+          <div key={index} className="rounded-2xl border border-border bg-card p-5">
             <div className="flex items-start justify-between">
               <div className="space-y-3">
                 <Skeleton className="h-3.5 w-24" />
@@ -26,7 +26,7 @@ export default function RouteFallback() {
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         {Array.from({ length: 2 }).map((_, index) => (
-          <div key={index} className="rounded-2xl border border-border/60 bg-card/60 p-6">
+          <div key={index} className="rounded-2xl border border-border bg-card p-6">
             <Skeleton className="mb-5 h-5 w-40" />
             <Skeleton className="h-64 w-full rounded-xl" />
           </div>

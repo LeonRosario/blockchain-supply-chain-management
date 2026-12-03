@@ -33,9 +33,9 @@ export default function AnimatedCard({
           : undefined
       }
       className={cn(
-        'rounded-2xl border bg-card text-card-foreground shadow-soft',
+        'rounded-2xl border border-border bg-card text-card-foreground shadow-soft',
         glow &&
-          'transition-shadow duration-300 hover:border-primary/25 hover:shadow-glow',
+          'transition-[box-shadow,border-color] duration-300 hover:border-brand/30 hover:shadow-glow',
         className
       )}
       {...props}

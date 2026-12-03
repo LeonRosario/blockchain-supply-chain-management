@@ -22,6 +22,7 @@ import {
   DemoDataBanner,
   EmptyState,
   ErrorMessage,
+  PageHeader,
   Pagination,
   SearchInput,
   StatusBadge,
@@ -213,26 +214,25 @@ export default function ShipmentHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Shipment History</h1>
-          <p className="mt-1 text-muted-foreground">
-            Review every shipment with product, distributor, status, and date filters.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={exportCsv}>
-            <Download className="mr-2 h-4 w-4" />
-            Export CSV
-          </Button>
-          <Button asChild>
-            <Link to="/shipments">
-              <Truck className="mr-2 h-4 w-4" />
-              Shipments
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Supply chain"
+        title="Shipment history"
+        description="Review every shipment with product, distributor, status, and date filters."
+        actions={
+          <>
+            <Button variant="outline" onClick={exportCsv}>
+              <Download className="mr-2 h-4 w-4" />
+              Export CSV
+            </Button>
+            <Button asChild>
+              <Link to="/shipments">
+                <Truck className="mr-2 h-4 w-4" />
+                Shipments
+              </Link>
+            </Button>
+          </>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -243,18 +243,18 @@ export default function ShipmentHistoryPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: 'All shipments', value: stats.total, icon: History, color: 'text-blue-600 bg-blue-50' },
-          { label: 'Delivered', value: stats.delivered, icon: PackageCheck, color: 'text-green-600 bg-green-50' },
-          { label: 'Active', value: stats.active, icon: Truck, color: 'text-amber-600 bg-amber-50' },
-          { label: 'Cancelled / returned', value: stats.closed, icon: CalendarRange, color: 'text-slate-600 bg-slate-50' },
+          { label: 'All shipments', value: stats.total, icon: History, color: 'text-info bg-sky-soft' },
+          { label: 'Delivered', value: stats.delivered, icon: PackageCheck, color: 'text-success bg-mint-soft' },
+          { label: 'Active', value: stats.active, icon: Truck, color: 'text-warning bg-sun-soft' },
+          { label: 'Cancelled / returned', value: stats.closed, icon: CalendarRange, color: 'text-muted-foreground bg-muted' },
         ].map((item) => (
-          <Card key={item.label}>
+          <Card key={item.label} className="shadow-soft">
             <CardContent className="flex items-center justify-between p-5">
               <div>
-                <p className="text-sm text-muted-foreground">{item.label}</p>
-                <p className="mt-1 text-2xl font-bold">{item.value}</p>
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{item.label}</p>
+                <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em]">{item.value}</p>
               </div>
-              <span className={`rounded-lg p-3 ${item.color}`}>
+              <span className={`rounded-2xl p-3 ${item.color}`}>
                 <item.icon className="h-5 w-5" />
               </span>
             </CardContent>
@@ -289,7 +289,7 @@ export default function ShipmentHistoryPage() {
                 setStatus(event.target.value as ShipmentStatus | 'all');
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter shipment history by status"
             >
               <option value="all">All statuses</option>
@@ -305,7 +305,7 @@ export default function ShipmentHistoryPage() {
                 setProductId(event.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter by product"
             >
               <option value="all">All products</option>
@@ -321,7 +321,7 @@ export default function ShipmentHistoryPage() {
                 setDistributorId(event.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter by distributor"
             >
               <option value="all">All distributors</option>
@@ -339,7 +339,7 @@ export default function ShipmentHistoryPage() {
                   setDateFrom(event.target.value);
                   setPage(1);
                 }}
-                className="h-9 w-full rounded-md border bg-background px-2 text-xs"
+                className="h-10 w-full rounded-xl border border-input bg-background px-2.5 text-xs shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 aria-label="Shipments created from"
               />
               <input
@@ -349,7 +349,7 @@ export default function ShipmentHistoryPage() {
                   setDateTo(event.target.value);
                   setPage(1);
                 }}
-                className="h-9 w-full rounded-md border bg-background px-2 text-xs"
+                className="h-10 w-full rounded-xl border border-input bg-background px-2.5 text-xs shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 aria-label="Shipments created to"
               />
             </div>
@@ -378,7 +378,7 @@ export default function ShipmentHistoryPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Tracking</th>
                     <th className="px-3 py-3 font-medium">Date</th>
                     <th className="px-3 py-3 font-medium">Products</th>
@@ -389,15 +389,15 @@ export default function ShipmentHistoryPage() {
                     <th className="px-3 py-3 text-right font-medium">View</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {visible.map((shipment) => {
                     const meta = getShipmentStatusMeta(shipment.status);
                     return (
-                      <tr key={shipment.id} className="hover:bg-muted/40">
+                      <tr key={shipment.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <Link
                             to={`/shipments/${shipment.id}`}
-                            className="font-mono font-medium text-primary hover:underline"
+                            className="font-mono font-medium text-accent-foreground hover:underline"
                           >
                             {shipment.trackingNumber}
                           </Link>

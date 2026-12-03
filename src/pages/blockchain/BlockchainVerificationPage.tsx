@@ -19,7 +19,7 @@ import {
   Input,
 } from '@/components/ui';
 import { useToast } from '@/components/ui';
-import { ErrorMessage, StatusBadge } from '@/components/common';
+import { ErrorMessage, PageHeader, StatusBadge } from '@/components/common';
 import { QrScanner, VerificationResultCard } from '@/components/verification';
 import blockchainService from '@/services/blockchain.service';
 import {
@@ -86,16 +86,14 @@ export default function BlockchainVerificationPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Verify Product</h1>
-        <p className="mt-1 text-muted-foreground">
-          Check a product identifier or scan its QR code. Verification is performed only
-          against a live blockchain service.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Blockchain"
+        title="Verify product"
+        description="Check a product identifier or scan its QR code. Verification is performed only against a live blockchain service."
+      />
 
-      <Card className="border-amber-200 bg-amber-50/60">
-        <CardContent className="flex items-start gap-3 p-4 text-sm text-amber-900">
+      <Card className="border-sun/60 bg-sun-soft">
+        <CardContent className="flex items-start gap-3 p-4 text-sm text-warning">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
             <p className="font-semibold">No demo verification results</p>
@@ -169,7 +167,7 @@ export default function BlockchainVerificationPage() {
         </CardHeader>
         <CardContent>
           {history.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+            <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
               No verification checks have been recorded in this browser yet.
             </p>
           ) : (
@@ -179,7 +177,7 @@ export default function BlockchainVerificationPage() {
                 return (
                   <div
                     key={record.id}
-                    className="flex flex-col gap-2 rounded-lg border px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2 rounded-xl border border-border/70 px-3 py-2 transition-colors hover:bg-brand-soft/25 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">
@@ -220,7 +218,7 @@ export default function BlockchainVerificationPage() {
       />
 
       {result?.authenticityStatus === 'verified' && result.blockchainVerified && (
-        <div className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+        <div className="flex items-center gap-2 rounded-xl border border-mint/50 bg-mint-soft px-4 py-3 text-sm text-success">
           <CheckCircle2 className="h-4 w-4" />
           This result includes an explicit on-chain confirmation from the blockchain
           service.

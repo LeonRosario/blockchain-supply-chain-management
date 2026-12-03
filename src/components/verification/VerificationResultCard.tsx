@@ -221,7 +221,7 @@ export default function VerificationResultCard({ result }: VerificationResultCar
                     href={result.blockchainReference.explorerUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-accent-foreground hover:underline"
                   >
                     Open explorer
                   </a>
@@ -249,7 +249,7 @@ export default function VerificationResultCard({ result }: VerificationResultCar
                 <img
                   src={result.product.productImage}
                   alt={result.product.name}
-                  className="h-32 w-32 shrink-0 rounded-lg border object-cover"
+                  className="h-32 w-32 shrink-0 rounded-xl border border-border/70 object-cover"
                 />
               )}
               <div className="min-w-0 flex-1 space-y-3">
@@ -327,7 +327,7 @@ export default function VerificationResultCard({ result }: VerificationResultCar
                   return (
                     <li
                       key={transfer.id}
-                      className="rounded-lg border p-3 text-sm"
+                      className="rounded-xl border border-border/70 bg-muted/20 p-3 text-sm"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
@@ -374,7 +374,10 @@ export default function VerificationResultCard({ result }: VerificationResultCar
                 {result.shipmentJourney.map((shipment) => {
                   const meta = getShipmentStatusMeta(shipment.status);
                   return (
-                    <div key={shipment.id} className="rounded-lg border p-3 text-sm">
+                    <div
+                      key={shipment.id}
+                      className="rounded-xl border border-border/70 bg-muted/20 p-3 text-sm"
+                    >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-mono text-xs">{shipment.trackingNumber}</p>
                         <StatusBadge label={meta.label} tone={meta.tone} />
@@ -412,7 +415,7 @@ export default function VerificationResultCard({ result }: VerificationResultCar
               {result.transactions.map((transaction) => (
                 <div
                   key={transaction.id}
-                  className="flex flex-col gap-1 rounded-lg border px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-1 rounded-xl border border-border/70 px-3 py-2 text-sm transition-colors hover:bg-brand-soft/25 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <p className="font-mono text-xs">{shortHash(transaction.txHash, 14, 8)}</p>

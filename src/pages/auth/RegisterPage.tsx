@@ -151,9 +151,10 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout>
-        <Card className="border-border/70 bg-card/90 shadow-card backdrop-blur-sm">
+        <Card className="border-border bg-card shadow-card">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl">Create your account</CardTitle>
+            <p className="eyebrow mb-1 text-muted-foreground">Join the workspace</p>
+            <CardTitle className="text-2xl">Create your account</CardTitle>
             <p className="mt-1 text-sm text-muted-foreground">
               Join the supply chain network.
             </p>
@@ -327,7 +328,7 @@ export default function RegisterPage() {
             {/* Login link */}
             <p className="mt-5 text-center text-sm text-muted-foreground">
               Already have an account?{' '}
-              <Link to="/auth/login" className="font-medium text-primary hover:underline">
+              <Link to="/auth/login" className="font-semibold text-accent-foreground hover:underline">
                 Sign in
               </Link>
             </p>

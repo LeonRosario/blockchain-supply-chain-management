@@ -18,14 +18,14 @@ export default function SearchInput({
 }: SearchInputProps) {
   return (
     <div className={cn('relative flex-1', className)}>
-      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="h-9 w-full rounded-md border bg-background pl-9 pr-3 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="h-11 w-full rounded-xl border border-input bg-card pl-10 pr-3.5 text-sm text-foreground shadow-[0_1px_2px_rgb(18_10_11_/_0.03)] placeholder:text-muted-foreground/65 transition-[border-color,box-shadow] focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15"
       />
     </div>
   );

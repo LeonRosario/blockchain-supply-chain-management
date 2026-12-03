@@ -45,24 +45,24 @@ const variantStyles: Record<
   { card: string; icon: string; bar: string }
 > = {
   default: {
-    card: 'border-border/80',
-    icon: 'bg-info/10 text-info ring-1 ring-inset ring-info/20',
-    bar: 'bg-info/50',
+    card: 'border-border',
+    icon: 'bg-brand-soft text-accent-foreground',
+    bar: 'bg-brand',
   },
   success: {
-    card: 'border-success/30',
-    icon: 'bg-success/10 text-success ring-1 ring-inset ring-success/20',
-    bar: 'bg-success/50',
+    card: 'border-success/20',
+    icon: 'bg-mint-soft text-success',
+    bar: 'bg-mint',
   },
   error: {
-    card: 'border-danger/30',
-    icon: 'bg-danger/10 text-danger ring-1 ring-inset ring-danger/20',
-    bar: 'bg-danger/50',
+    card: 'border-danger/20',
+    icon: 'bg-danger/10 text-danger',
+    bar: 'bg-danger',
   },
   warning: {
-    card: 'border-warning/30',
-    icon: 'bg-warning/10 text-warning ring-1 ring-inset ring-warning/20',
-    bar: 'bg-warning/50',
+    card: 'border-warning/20',
+    icon: 'bg-sun-soft text-warning',
+    bar: 'bg-sun',
   },
 };
 
@@ -154,14 +154,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 }}
                 role="status"
                 className={cn(
-                  'pointer-events-auto relative w-full overflow-hidden rounded-xl border bg-card/95 text-card-foreground shadow-lg backdrop-blur-md',
+                  'pointer-events-auto relative w-full overflow-hidden rounded-2xl border bg-card/95 text-card-foreground shadow-card backdrop-blur-md',
                   styles.card
                 )}
               >
                 <div className="flex items-start gap-3 p-4">
                   <span
                     className={cn(
-                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
+                      'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                       styles.icon
                     )}
                   >

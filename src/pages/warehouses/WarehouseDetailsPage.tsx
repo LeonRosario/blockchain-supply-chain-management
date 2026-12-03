@@ -101,11 +101,11 @@ export default function WarehouseDetailsPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-8 w-1/3 rounded bg-muted" />
-        <div className="h-40 rounded-xl bg-muted" />
+        <div className="h-8 w-1/3 rounded-xl bg-muted" />
+        <div className="h-40 rounded-2xl bg-muted" />
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="h-72 rounded-xl bg-muted lg:col-span-2" />
-          <div className="h-72 rounded-xl bg-muted" />
+          <div className="h-72 rounded-2xl bg-muted lg:col-span-2" />
+          <div className="h-72 rounded-2xl bg-muted" />
         </div>
       </div>
     );
@@ -114,16 +114,20 @@ export default function WarehouseDetailsPage() {
   if (error || !warehouse) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center gap-4">
+        <div className="flex items-start gap-3">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
+            className="mt-0.5 shrink-0 rounded-full"
             onClick={() => navigate('/warehouses')}
             aria-label="Back to warehouses"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-3xl font-bold tracking-tight">Warehouse Details</h1>
+          <div>
+            <p className="eyebrow text-muted-foreground">Warehouse record</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em]">Warehouse details</h1>
+          </div>
         </div>
         <Card>
           <CardContent className="space-y-4 p-8 text-center">
@@ -168,17 +172,19 @@ export default function WarehouseDetailsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
+            className="mt-0.5 shrink-0 rounded-full"
             onClick={() => navigate('/warehouses')}
             aria-label="Back to warehouses"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <p className="font-mono text-sm text-muted-foreground">{warehouse.code}</p>
+            <p className="eyebrow text-muted-foreground">Facility</p>
+            <p className="mt-2 font-mono text-sm text-muted-foreground">{warehouse.code}</p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
                 {warehouse.name}
               </h1>
               <StatusBadge label={meta.label} tone={meta.tone} dot />
@@ -209,24 +215,24 @@ export default function WarehouseDetailsPage() {
       {relatedError && <ErrorMessage message={relatedError} />}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border bg-card p-5">
-          <p className="text-sm text-muted-foreground">Capacity</p>
-          <p className="mt-1 text-2xl font-bold">{formatNumber(warehouse.capacity)}</p>
+        <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-soft">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Capacity</p>
+          <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em]">{formatNumber(warehouse.capacity)}</p>
           <p className="text-xs text-muted-foreground">units</p>
         </div>
-        <div className="rounded-xl border bg-card p-5">
-          <p className="text-sm text-muted-foreground">Occupied</p>
-          <p className="mt-1 text-2xl font-bold">{formatNumber(warehouse.occupied)}</p>
+        <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-soft">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Occupied</p>
+          <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em]">{formatNumber(warehouse.occupied)}</p>
           <p className="text-xs text-muted-foreground">{usage}% utilization</p>
         </div>
-        <div className="rounded-xl border bg-card p-5">
-          <p className="text-sm text-muted-foreground">Available capacity</p>
-          <p className="mt-1 text-2xl font-bold">{formatNumber(availableCapacity)}</p>
+        <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-soft">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Available capacity</p>
+          <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em]">{formatNumber(availableCapacity)}</p>
           <p className="text-xs text-muted-foreground">remaining units</p>
         </div>
-        <div className="rounded-xl border bg-card p-5">
-          <p className="text-sm text-muted-foreground">Available stock</p>
-          <p className="mt-1 text-2xl font-bold">{formatNumber(availableStock)}</p>
+        <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-soft">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Available stock</p>
+          <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em]">{formatNumber(availableStock)}</p>
           <p className="text-xs text-muted-foreground">
             across {inventory.length} stock record{inventory.length === 1 ? '' : 's'}
           </p>
@@ -271,7 +277,7 @@ export default function WarehouseDetailsPage() {
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
                 <div
                   className={`h-full rounded-full ${
-                    usage >= 90 ? 'bg-red-500' : usage >= 70 ? 'bg-amber-500' : 'bg-primary'
+                    usage >= 90 ? 'bg-danger' : usage >= 70 ? 'bg-warning' : 'bg-mint'
                   }`}
                   style={{ width: `${usage}%` }}
                 />
@@ -298,7 +304,7 @@ export default function WarehouseDetailsPage() {
             />
             <Link
               to="/shipments"
-              className="inline-flex items-center text-sm font-medium text-primary hover:underline"
+              className="inline-flex items-center text-sm font-medium text-accent-foreground hover:underline"
             >
               View all shipments
               <ArrowRight className="ml-1 h-4 w-4" />
@@ -330,7 +336,7 @@ export default function WarehouseDetailsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Product</th>
                     <th className="px-3 py-3 font-medium">SKU</th>
                     <th className="px-3 py-3 text-right font-medium">Total</th>
@@ -339,14 +345,14 @@ export default function WarehouseDetailsPage() {
                     <th className="px-3 py-3 text-right font-medium">Reorder at</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {inventory.map((item) => {
                     const available = Math.max(
                       0,
                       item.quantity - (item.reservedQuantity ?? 0)
                     );
                     return (
-                      <tr key={item.id} className="hover:bg-muted/40">
+                      <tr key={item.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3 font-medium">
                           {item.productName ?? item.productId}
                         </td>
@@ -391,7 +397,7 @@ export default function WarehouseDetailsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Tracking</th>
                     <th className="px-3 py-3 font-medium">Direction</th>
                     <th className="px-3 py-3 font-medium">Product</th>
@@ -399,15 +405,15 @@ export default function WarehouseDetailsPage() {
                     <th className="px-3 py-3 font-medium">Expected</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {shipments.map((shipment) => {
                     const shipmentMeta = getShipmentStatusMeta(shipment.status);
                     return (
-                      <tr key={shipment.id} className="hover:bg-muted/40">
+                      <tr key={shipment.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <Link
                             to={`/shipments/${shipment.id}`}
-                            className="font-mono font-medium text-primary hover:underline"
+                            className="font-mono font-medium text-accent-foreground hover:underline"
                           >
                             {shipment.trackingNumber}
                           </Link>

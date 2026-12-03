@@ -98,7 +98,7 @@ export default function BlockchainTransactionDetailsPage() {
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-3xl font-bold tracking-tight">Transaction Details</h1>
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.03em]">Transaction Details</h1>
         </div>
         <Card>
           <CardContent className="space-y-4 p-8 text-center">
@@ -139,11 +139,12 @@ export default function BlockchainTransactionDetailsPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="eyebrow text-muted-foreground">Blockchain transaction</p>
+            <p className="mt-1 font-mono text-xs text-muted-foreground">
               {transaction.id}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
                 {titleCase(transaction.transactionType)}
               </h1>
               <StatusBadge
@@ -185,7 +186,7 @@ export default function BlockchainTransactionDetailsPage() {
         <Card className="overflow-hidden">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-accent-foreground ring-1 ring-inset ring-brand/15">
                 <Link2 className="h-4 w-4" />
               </span>
               Record path
@@ -230,7 +231,7 @@ export default function BlockchainTransactionDetailsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="rounded-lg border bg-muted/30 p-3">
+          <div className="rounded-xl border border-border/70 bg-muted/30 p-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -270,7 +271,7 @@ export default function BlockchainTransactionDetailsPage() {
                     href={transaction.explorerUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center text-primary hover:underline"
+                    className="inline-flex items-center text-accent-foreground hover:underline"
                   >
                     Open explorer
                     <ExternalLink className="ml-1 h-3.5 w-3.5" />
@@ -326,18 +327,18 @@ export default function BlockchainTransactionDetailsPage() {
           </CardHeader>
           <CardContent>
             {transaction.data && Object.keys(transaction.data).length > 0 ? (
-              <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 text-xs">
+              <pre className="max-h-96 overflow-auto rounded-xl bg-muted p-4 font-mono text-xs">
                 {JSON.stringify(transaction.data, null, 2)}
               </pre>
             ) : (
-              <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+              <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
                 No additional transaction data was returned.
               </p>
             )}
             <p className="mt-3 text-xs text-muted-foreground">
               A transaction reference does not by itself prove that a product is
               authentic. Use{' '}
-              <Link to="/blockchain/verify" className="text-primary hover:underline">
+              <Link to="/blockchain/verify" className="text-accent-foreground hover:underline">
                 product verification
               </Link>{' '}
               for an authenticity result.

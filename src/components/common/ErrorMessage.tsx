@@ -11,7 +11,7 @@ export default function ErrorMessage({ message, className }: ErrorMessageProps) 
     <div
       role="alert"
       className={cn(
-        'flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive',
+        'flex items-center gap-2 rounded-xl border border-destructive/20 bg-destructive/10 px-3.5 py-2.5 text-sm font-medium text-destructive',
         className
       )}
     >

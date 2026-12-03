@@ -259,12 +259,12 @@ export const mockRecentActivity = [
 ];
 
 export const mockStatsChartData = [
-  { label: 'Electronics', value: 2, percentage: 5.2, color: '#3b82f6', bgColor: 'bg-blue-500' },
-  { label: 'Food & Beverages', value: 2, percentage: 3.1, color: '#22c55e', bgColor: 'bg-green-500' },
-  { label: 'Pharmaceuticals', value: 1, percentage: -1.2, color: '#ef4444', bgColor: 'bg-red-500' },
-  { label: 'Automotive', value: 1, percentage: 12.5, color: '#f97316', bgColor: 'bg-orange-500' },
-  { label: 'Textiles', value: 1, percentage: 0, color: '#8b5cf6', bgColor: 'bg-purple-500' },
-  { label: 'Chemicals', value: 1, percentage: -5.8, color: '#ec4899', bgColor: 'bg-pink-500' },
-  { label: 'Machinery', value: 1, percentage: 2.3, color: '#06b6d4', bgColor: 'bg-cyan-500' },
-  { label: 'Consumer Goods', value: 1, percentage: 8.7, color: '#84cc16', bgColor: 'bg-lime-500' },
+  { label: 'Electronics', value: 2, percentage: 5.2, color: '#9886fe', bgColor: 'bg-brand-soft' },
+  { label: 'Food & Beverages', value: 2, percentage: 3.1, color: '#2bd886', bgColor: 'bg-mint-soft' },
+  { label: 'Pharmaceuticals', value: 1, percentage: -1.2, color: '#d886fe', bgColor: 'bg-orchid-soft' },
+  { label: 'Automotive', value: 1, percentage: 12.5, color: '#f2b84b', bgColor: 'bg-sun-soft' },
+  { label: 'Textiles', value: 1, percentage: 0, color: '#7ce1ff', bgColor: 'bg-sky-soft' },
+  { label: 'Chemicals', value: 1, percentage: -5.8, color: '#f06a6f', bgColor: 'bg-danger/10' },
+  { label: 'Machinery', value: 1, percentage: 2.3, color: '#b07bfe', bgColor: 'bg-brand-soft' },
+  { label: 'Consumer Goods', value: 1, percentage: 8.7, color: '#9fd94f', bgColor: 'bg-lime-soft' },
 ];

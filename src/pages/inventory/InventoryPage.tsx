@@ -24,6 +24,7 @@ import {
   EmptyState,
   ErrorMessage,
   Modal,
+  PageHeader,
   Pagination,
   SearchInput,
   StatusBadge,
@@ -252,18 +253,17 @@ export default function InventoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Inventory</h1>
-          <p className="mt-1 text-muted-foreground">
-            Monitor stock across warehouses, flag low inventory, and record movements.
-          </p>
-        </div>
-        <Button variant="outline" onClick={load} disabled={isLoading}>
-          <History className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-          Refresh data
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Supply chain"
+        title="Inventory"
+        description="Monitor stock across warehouses, flag low inventory, and record movements."
+        actions={
+          <Button variant="outline" onClick={load} disabled={isLoading}>
+            <History className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh data
+          </Button>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -277,29 +277,29 @@ export default function InventoryPage() {
           title="Available stock"
           value={formatNumber(stats?.totalAvailable ?? 0)}
           icon={Boxes}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="Reserved stock"
           value={formatNumber(stats?.totalReserved ?? 0)}
           icon={WarehouseIcon}
-          iconColor="text-violet-600"
-          bgColor="bg-violet-50"
+          iconColor="text-accent-foreground"
+          bgColor="bg-brand-soft"
         />
         <StatsCard
           title="Low stock records"
           value={stats?.lowStockCount ?? 0}
           icon={AlertTriangle}
-          iconColor="text-amber-600"
-          bgColor="bg-amber-50"
+          iconColor="text-warning"
+          bgColor="bg-sun-soft"
         />
         <StatsCard
           title="Tracked SKUs"
           value={stats?.totalSkus ?? 0}
           icon={PackageSearch}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
       </div>
 
@@ -328,7 +328,7 @@ export default function InventoryPage() {
                 setWarehouseId(event.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter inventory by warehouse"
             >
               <option value="all">All warehouses</option>
@@ -382,7 +382,7 @@ export default function InventoryPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Product</th>
                     <th className="px-3 py-3 font-medium">Warehouse</th>
                     <th className="px-3 py-3 text-right font-medium">Total</th>
@@ -393,13 +393,13 @@ export default function InventoryPage() {
                     <th className="px-3 py-3 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {visibleInventory.map((item) => {
                     const available = availableQuantity(item);
                     const low = isLowStock(item);
                     const out = available === 0;
                     return (
-                      <tr key={item.id} className="hover:bg-muted/40">
+                      <tr key={item.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <p className="font-medium">{item.productName ?? item.productId}</p>
                           <p className="font-mono text-xs text-muted-foreground">
@@ -466,7 +466,7 @@ export default function InventoryPage() {
           <select
             value={movementType}
             onChange={(event) => setMovementType(event.target.value as MovementType | 'all')}
-            className="h-9 rounded-md border bg-background px-3 text-sm"
+            className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
             aria-label="Filter stock movements by type"
           >
             <option value="all">All movement types</option>
@@ -488,7 +488,7 @@ export default function InventoryPage() {
             <div className="max-h-[520px] overflow-auto">
               <table className="w-full text-sm">
                 <thead className="sticky top-0 bg-card">
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Product</th>
                     <th className="px-3 py-3 font-medium">Warehouse</th>
                     <th className="px-3 py-3 font-medium">Type</th>
@@ -499,11 +499,11 @@ export default function InventoryPage() {
                     <th className="px-3 py-3 font-medium">When</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {filteredMovements.map((movement) => {
                     const meta = getMovementTypeMeta(movement.type);
                     return (
-                      <tr key={movement.id} className="hover:bg-muted/40">
+                      <tr key={movement.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <p className="font-medium">
                             {movement.productName ?? movement.productId}
@@ -520,7 +520,7 @@ export default function InventoryPage() {
                         </td>
                         <td
                           className={`px-3 py-3 text-right font-medium ${
-                            movement.quantity >= 0 ? 'text-green-700' : 'text-red-700'
+                            movement.quantity >= 0 ? 'text-success' : 'text-danger'
                           }`}
                         >
                           {movement.quantity >= 0 ? '+' : ''}
@@ -619,7 +619,7 @@ export default function InventoryPage() {
                       movementType: event.target.value as MovementType,
                     }))
                   }
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="flex h-10 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                   disabled={isSaving}
                 >
                   {movementTypes.map((type) => (
@@ -631,7 +631,7 @@ export default function InventoryPage() {
               </div>
               <div className="space-y-1.5">
                 <Label>Resulting available stock</Label>
-                <div className="flex h-9 items-center rounded-md border bg-muted/40 px-3 text-sm font-semibold">
+                <div className="flex h-10 items-center rounded-xl border border-border/70 bg-muted/30 px-3 text-sm font-semibold">
                   {formatNumber(
                     Math.max(
                       0,
@@ -660,13 +660,13 @@ export default function InventoryPage() {
             </div>
 
             {source === 'demo' && (
-              <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+              <p className="rounded-xl border border-sun/60 bg-sun-soft px-4 py-3 text-xs leading-relaxed text-warning">
                 Demo mode: this movement will be written to the local demo database only.
                 It will not create a blockchain transaction.
               </p>
             )}
 
-            <div className="flex justify-end gap-2 border-t pt-4">
+            <div className="flex justify-end gap-2 border-t border-border/60 pt-4">
               <Button
                 type="button"
                 variant="outline"

@@ -31,10 +31,10 @@ export default function ProductStatsChart({
 
   return (
     <div>
-      {title && <h3 className="text-lg font-semibold">{title}</h3>}
+      {title && <h3 className="font-display text-lg font-semibold">{title}</h3>}
 
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-3xl font-bold tracking-tight">{total}</span>
+        <span className="font-display text-4xl font-semibold tracking-[-0.04em]">{total}</span>
         <span className="text-sm text-muted-foreground">
           products across {stats.length} categories
         </span>
@@ -84,7 +84,7 @@ export default function ProductStatsChart({
               </div>
 
               <div
-                className="h-2 overflow-hidden rounded-full bg-muted"
+                className="h-2.5 overflow-hidden rounded-full bg-secondary"
                 role="progressbar"
                 aria-valuenow={stat.value}
                 aria-valuemin={0}
@@ -112,7 +112,7 @@ export default function ProductStatsChart({
       </div>
 
       {showLegend && total > 0 && (
-        <div className="mt-6 border-t border-border/60 pt-4 text-xs text-muted-foreground">
+        <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
           Distribution is calculated from the displayed category counts.
         </div>
       )}

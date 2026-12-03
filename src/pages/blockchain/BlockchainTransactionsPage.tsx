@@ -21,6 +21,7 @@ import {
   DemoDataBanner,
   EmptyState,
   ErrorMessage,
+  PageHeader,
   Pagination,
   SearchInput,
   StatusBadge,
@@ -170,40 +171,32 @@ export default function BlockchainTransactionsPage() {
   return (
     <div className="space-y-6">
       <FadeIn inView={false}>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              <Link2 className="h-3.5 w-3.5 text-primary" />
-              Trust &amp; insight
-            </div>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-              Blockchain transactions
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              Review ledger records returned by the blockchain service. Only a
-              live verification response can confirm authenticity.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {!isLoading && (
-              <StatusBadge
-                label={source === 'demo' ? 'Demo records' : 'Live API data'}
-                tone={source === 'demo' ? 'warning' : 'success'}
-                dot
-              />
-            )}
-            <Button variant="outline" onClick={exportCsv}>
-              <Download className="mr-2 h-4 w-4" />
-              Export CSV
-            </Button>
-            <Button variant="outline" onClick={load} disabled={isLoading}>
-              <RefreshCw
-                className={cn('mr-2 h-4 w-4', isLoading && 'animate-spin')}
-              />
-              Refresh
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          eyebrow="Blockchain"
+          title="Transactions"
+          description="Review ledger records returned by the blockchain service. Only a live verification response can confirm authenticity."
+          actions={
+            <>
+              {!isLoading && (
+                <StatusBadge
+                  label={source === 'demo' ? 'Demo records' : 'Live API data'}
+                  tone={source === 'demo' ? 'warning' : 'success'}
+                  dot
+                />
+              )}
+              <Button variant="outline" onClick={exportCsv}>
+                <Download className="mr-2 h-4 w-4" />
+                Export CSV
+              </Button>
+              <Button variant="outline" onClick={load} disabled={isLoading}>
+                <RefreshCw
+                  className={cn('mr-2 h-4 w-4', isLoading && 'animate-spin')}
+                />
+                Refresh
+              </Button>
+            </>
+          }
+        />
       </FadeIn>
 
       {source === 'demo' && (
@@ -246,7 +239,7 @@ export default function BlockchainTransactionsPage() {
                 setType(event.target.value as TransactionType | 'all');
                 setPage(1);
               }}
-              className="h-10 rounded-lg border border-input bg-background/70 px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter by transaction type"
             >
               <option value="all">All transaction types</option>
@@ -262,7 +255,7 @@ export default function BlockchainTransactionsPage() {
                 setStatus(event.target.value as TransactionStatus | 'all');
                 setPage(1);
               }}
-              className="h-10 rounded-lg border border-input bg-background/70 px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter by transaction status"
             >
               <option value="all">All statuses</option>
@@ -304,29 +297,29 @@ export default function BlockchainTransactionsPage() {
             <div className="overflow-x-auto scrollbar-thin">
               <table className="w-full min-w-[900px] text-sm">
                 <thead>
-                  <tr className="border-b border-border/70 text-left text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th scope="col" className="w-10 px-2 py-3">
                       <span className="sr-only">Ledger order</span>
                     </th>
-                    <th scope="col" className="px-3 py-3 font-semibold">
+                    <th scope="col" className="px-3 py-3 font-medium">
                       Transaction
                     </th>
-                    <th scope="col" className="px-3 py-3 font-semibold">
+                    <th scope="col" className="px-3 py-3 font-medium">
                       Type
                     </th>
-                    <th scope="col" className="px-3 py-3 font-semibold">
+                    <th scope="col" className="px-3 py-3 font-medium">
                       Entity / product
                     </th>
-                    <th scope="col" className="px-3 py-3 font-semibold">
+                    <th scope="col" className="px-3 py-3 font-medium">
                       Block
                     </th>
-                    <th scope="col" className="px-3 py-3 font-semibold">
+                    <th scope="col" className="px-3 py-3 font-medium">
                       Status
                     </th>
-                    <th scope="col" className="px-3 py-3 font-semibold">
+                    <th scope="col" className="px-3 py-3 font-medium">
                       Timestamp
                     </th>
-                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                    <th scope="col" className="px-3 py-3 text-right font-medium">
                       Actions
                     </th>
                   </tr>
@@ -338,7 +331,7 @@ export default function BlockchainTransactionsPage() {
                     return (
                       <tr
                         key={transaction.id}
-                        className="group animate-in fade-in-0 slide-in-from-bottom-1 duration-300 hover:bg-primary/[0.035]"
+                        className="group animate-in fade-in-0 slide-in-from-bottom-1 duration-300 hover:bg-brand-soft/25"
                         style={{
                           animationDelay: `${Math.min(index, 8) * 25}ms`,
                           animationFillMode: 'both',
@@ -464,7 +457,7 @@ export default function BlockchainTransactionsPage() {
           <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
             <ShieldCheck className="h-4 w-4" />
             Only a live verification response can confirm authenticity.{' '}
-            <Link to="/blockchain/verify" className="text-primary hover:underline">
+            <Link to="/blockchain/verify" className="text-accent-foreground hover:underline">
               Verify a product
             </Link>
             .

@@ -171,7 +171,7 @@ export default function QrScanner({ isOpen, onClose, onScan }: QrScannerProps) {
       onClose={onClose}
     >
       <div className="space-y-4">
-        <div className="relative overflow-hidden rounded-xl border border-border/60 bg-slate-950">
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-[#0b0708]">
           <video
             ref={videoRef}
             playsInline
@@ -191,16 +191,16 @@ export default function QrScanner({ isOpen, onClose, onScan }: QrScannerProps) {
           >
             <div className="relative h-40 w-40">
               <span className="absolute inset-0 rounded-lg shadow-[0_0_0_9999px_rgba(2,6,23,0.45)]" />
-              <span className="absolute left-0 top-0 h-6 w-6 rounded-tl-lg border-l-2 border-t-2 border-teal-300/90" />
-              <span className="absolute right-0 top-0 h-6 w-6 rounded-tr-lg border-r-2 border-t-2 border-teal-300/90" />
-              <span className="absolute bottom-0 left-0 h-6 w-6 rounded-bl-lg border-b-2 border-l-2 border-teal-300/90" />
-              <span className="absolute bottom-0 right-0 h-6 w-6 rounded-br-lg border-b-2 border-r-2 border-teal-300/90" />
-              <span className="absolute inset-x-2 top-0 h-0.5 animate-scan rounded-full bg-gradient-to-r from-transparent via-teal-300 to-transparent shadow-[0_0_18px_rgba(45,212,191,0.9)]" />
+              <span className="absolute left-0 top-0 h-6 w-6 rounded-tl-lg border-l-2 border-t-2 border-lime/90" />
+              <span className="absolute right-0 top-0 h-6 w-6 rounded-tr-lg border-r-2 border-t-2 border-lime/90" />
+              <span className="absolute bottom-0 left-0 h-6 w-6 rounded-bl-lg border-b-2 border-l-2 border-lime/90" />
+              <span className="absolute bottom-0 right-0 h-6 w-6 rounded-br-lg border-b-2 border-r-2 border-lime/90" />
+              <span className="absolute inset-x-2 top-0 h-0.5 animate-scan rounded-full bg-gradient-to-r from-transparent via-lime to-transparent shadow-[0_0_18px_rgba(201,255,133,0.9)]" />
             </div>
           </div>
 
           {!isStarting && !isCameraActive && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80 px-6 text-center text-white">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#0b0708]/80 px-6 text-center text-white">
               <Camera className="h-7 w-7 text-white/55" aria-hidden="true" />
               <p className="text-sm font-medium">Camera preview not available</p>
               <p className="max-w-xs text-xs leading-relaxed text-white/55">
@@ -211,17 +211,17 @@ export default function QrScanner({ isOpen, onClose, onScan }: QrScannerProps) {
           )}
 
           {isStarting && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/70 text-white">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#0b0708]/70 text-white">
               <Loader2 className="h-6 w-6 animate-spin" />
               <p className="text-sm">Starting camera…</p>
             </div>
           )}
 
           {!isStarting && isCameraActive && (
-            <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur">
+            <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#0b0708]/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+                className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint shadow-[0_0_8px_rgba(43,216,134,0.9)]"
               />
               Scanning
             </div>
@@ -232,7 +232,7 @@ export default function QrScanner({ isOpen, onClose, onScan }: QrScannerProps) {
         {scanError && (
           <p
             role="alert"
-            className="rounded-lg border border-warning/25 bg-warning/10 px-3 py-2 text-sm text-warning"
+            className="rounded-xl border border-warning/25 bg-warning/10 px-3 py-2 text-sm text-warning"
           >
             {scanError}
           </p>
@@ -270,7 +270,7 @@ export default function QrScanner({ isOpen, onClose, onScan }: QrScannerProps) {
           </div>
         </div>
 
-        <p className="flex items-start gap-2 rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+        <p className="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
           <ScanLine className="mt-0.5 h-4 w-4 shrink-0" />
           Scanning only extracts the product identifier. Authenticity is checked separately
           against the blockchain service after scanning.

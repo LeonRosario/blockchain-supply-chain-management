@@ -21,6 +21,7 @@ import {
   DemoDataBanner,
   EmptyState,
   ErrorMessage,
+  PageHeader,
   Pagination,
   SearchInput,
   StatusBadge,
@@ -127,20 +128,19 @@ export default function ShipmentsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Shipments</h1>
-          <p className="mt-1 text-muted-foreground">
-            Create, assign, and monitor product shipments across the network.
-          </p>
-        </div>
-        <Button asChild>
-          <Link to="/shipments/create">
-            <Plus className="mr-2 h-4 w-4" />
-            Create shipment
-          </Link>
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Supply chain"
+        title="Shipments"
+        description="Create, assign, and monitor product shipments across the network."
+        actions={
+          <Button asChild>
+            <Link to="/shipments/create">
+              <Plus className="mr-2 h-4 w-4" />
+              Create shipment
+            </Link>
+          </Button>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -154,29 +154,29 @@ export default function ShipmentsPage() {
           title="Total shipments"
           value={stats?.total ?? 0}
           icon={Truck}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="In transit"
           value={stats?.inTransit ?? 0}
           icon={ArrowRight}
-          iconColor="text-amber-600"
-          bgColor="bg-amber-50"
+          iconColor="text-warning"
+          bgColor="bg-sun-soft"
         />
         <StatsCard
           title="Delivered"
           value={stats?.delivered ?? 0}
           icon={PackageCheck}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
         <StatsCard
           title="Created / pending"
           value={(stats?.created ?? 0) + (stats?.arrived ?? 0)}
           icon={Clock}
-          iconColor="text-violet-600"
-          bgColor="bg-violet-50"
+          iconColor="text-accent-foreground"
+          bgColor="bg-brand-soft"
         />
       </div>
 
@@ -205,7 +205,7 @@ export default function ShipmentsPage() {
                 setStatus(event.target.value as ShipmentStatus | 'all');
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter by shipment status"
             >
               <option value="all">All statuses</option>
@@ -221,7 +221,7 @@ export default function ShipmentsPage() {
                 setDistributorId(event.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter by distributor"
             >
               <option value="all">All distributors</option>
@@ -272,7 +272,7 @@ export default function ShipmentsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Tracking number</th>
                     <th className="px-3 py-3 font-medium">Products</th>
                     <th className="px-3 py-3 font-medium">Route</th>
@@ -282,15 +282,15 @@ export default function ShipmentsPage() {
                     <th className="px-3 py-3 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {shipments.map((shipment) => {
                     const statusMeta = getShipmentStatusMeta(shipment.status);
                     return (
-                      <tr key={shipment.id} className="hover:bg-muted/40">
+                      <tr key={shipment.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <Link
                             to={`/shipments/${shipment.id}`}
-                            className="font-mono text-sm font-medium text-primary hover:underline"
+                            className="font-mono text-sm font-medium text-accent-foreground hover:underline"
                           >
                             {shipment.trackingNumber}
                           </Link>

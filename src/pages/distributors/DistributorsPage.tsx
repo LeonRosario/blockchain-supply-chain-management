@@ -28,6 +28,7 @@ import {
   ErrorMessage,
   InfoField,
   Modal,
+  PageHeader,
   SearchInput,
   StatusBadge,
   TableSkeleton,
@@ -160,18 +161,17 @@ export default function DistributorsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Distributors</h1>
-          <p className="mt-1 text-muted-foreground">
-            Manage distribution partners, compliance details, and assigned shipments.
-          </p>
-        </div>
-        <Button onClick={openCreate}>
-          <Plus className="mr-2 h-4 w-4" />
-          Add distributor
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Supply chain"
+        title="Distributors"
+        description="Manage distribution partners, compliance details, and assigned shipments."
+        actions={
+          <Button onClick={openCreate}>
+            <Plus className="mr-2 h-4 w-4" />
+            Add distributor
+          </Button>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -185,29 +185,29 @@ export default function DistributorsPage() {
           title="Total distributors"
           value={distributors.length}
           icon={Building2}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="Active partners"
           value={distributors.filter((item) => item.status === 'active').length}
           icon={ShieldCheck}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
         <StatsCard
           title="Suspended"
           value={distributors.filter((item) => item.status === 'suspended').length}
           icon={Users}
-          iconColor="text-red-600"
-          bgColor="bg-red-50"
+          iconColor="text-danger"
+          bgColor="bg-danger/10"
         />
         <StatsCard
           title="Assigned shipments"
           value={shipments.filter((shipment) => Boolean(shipment.distributorId)).length}
           icon={Truck}
-          iconColor="text-violet-600"
-          bgColor="bg-violet-50"
+          iconColor="text-accent-foreground"
+          bgColor="bg-brand-soft"
         />
       </div>
 
@@ -227,7 +227,7 @@ export default function DistributorsPage() {
               onChange={(event) =>
                 setStatus(event.target.value as DistributorStatus | 'all')
               }
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter distributors by status"
             >
               <option value="all">All statuses</option>
@@ -279,7 +279,7 @@ export default function DistributorsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Company</th>
                     <th className="px-3 py-3 font-medium">Contact</th>
                     <th className="px-3 py-3 font-medium">Location</th>
@@ -289,12 +289,12 @@ export default function DistributorsPage() {
                     <th className="px-3 py-3 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {filteredDistributors.map((distributor) => {
                     const meta = getDistributorStatusMeta(distributor.status);
                     const assigned = shipmentsFor(distributor.id);
                     return (
-                      <tr key={distributor.id} className="hover:bg-muted/40">
+                      <tr key={distributor.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <p className="font-medium">{distributor.name}</p>
                           <p className="font-mono text-xs text-muted-foreground">
@@ -439,21 +439,21 @@ export default function DistributorsPage() {
                 Assigned shipments ({assignedShipments.length})
               </h3>
               {assignedShipments.length === 0 ? (
-                <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+                <p className="rounded-2xl border border-dashed border-border bg-muted/20 p-4 text-sm text-muted-foreground">
                   No shipments are assigned to this distributor.
                 </p>
               ) : (
-                <div className="overflow-x-auto rounded-lg border">
+                <div className="overflow-x-auto rounded-2xl border border-border/70">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                      <tr className="border-b border-border/70 bg-muted/40 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                         <th className="px-3 py-2 font-medium">Tracking</th>
                         <th className="px-3 py-2 font-medium">Product</th>
                         <th className="px-3 py-2 font-medium">Status</th>
                         <th className="px-3 py-2 font-medium">Expected</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y">
+                    <tbody className="divide-y divide-border/50">
                       {assignedShipments.map((shipment) => {
                         const shipmentMeta = getShipmentStatusMeta(shipment.status);
                         return (
@@ -462,7 +462,7 @@ export default function DistributorsPage() {
                               <Link
                                 to={`/shipments/${shipment.id}`}
                                 onClick={() => setViewingDistributor(null)}
-                                className="font-mono text-primary hover:underline"
+                                className="font-mono text-accent-foreground hover:underline"
                               >
                                 {shipment.trackingNumber}
                               </Link>
@@ -490,7 +490,7 @@ export default function DistributorsPage() {
               )}
             </div>
 
-            <div className="flex justify-end border-t pt-4">
+            <div className="flex justify-end border-t border-border/60 pt-4">
               <Button
                 variant="outline"
                 onClick={() => {

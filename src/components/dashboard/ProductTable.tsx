@@ -81,7 +81,7 @@ const sortableKeys: SortableKey[] = [
 ];
 
 const selectClass =
-  'h-10 rounded-lg border border-input bg-background/70 px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20';
+  'h-10 rounded-xl border border-input bg-background/70 px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20';
 
 export default function ProductTable({
   products,
@@ -165,9 +165,9 @@ export default function ProductTable({
       return <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/50" />;
     }
     return sortConfig.direction === 'asc' ? (
-      <ChevronUp className="h-3.5 w-3.5 text-primary" />
+      <ChevronUp className="h-3.5 w-3.5 text-accent-foreground" />
     ) : (
-      <ChevronDown className="h-3.5 w-3.5 text-primary" />
+      <ChevronDown className="h-3.5 w-3.5 text-accent-foreground" />
     );
   };
 
@@ -329,7 +329,7 @@ export default function ProductTable({
                   return (
                     <tr
                       key={product.id}
-                      className="group animate-in fade-in-0 slide-in-from-bottom-1 duration-300 hover:bg-primary/[0.035]"
+                      className="group animate-in fade-in-0 slide-in-from-bottom-1 duration-300 hover:bg-brand-soft/25"
                       style={{
                         animationDelay: `${Math.min(index, 8) * 25}ms`,
                         animationFillMode: 'both',

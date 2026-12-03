@@ -123,16 +123,16 @@ export default function ProductDetailsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-solid/45 p-4 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-xl"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-border bg-card text-card-foreground shadow-float"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="sticky top-0 flex items-center justify-between border-b bg-white p-4 rounded-t-xl">
-          <div>
-            <h2 className="text-xl font-bold">{product.name}</h2>
-            <p className="text-sm text-muted-foreground font-mono">{product.productId}</p>
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 rounded-t-3xl border-b border-border bg-card/95 p-4 backdrop-blur-md sm:p-5">
+          <div className="min-w-0">
+            <h2 className="truncate font-display text-xl font-semibold tracking-tight">{product.name}</h2>
+            <p className="font-mono text-sm text-muted-foreground">{product.productId}</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" onClick={() => onDownloadQR(product)} title="Download QR">
@@ -158,7 +158,7 @@ export default function ProductDetailsModal({
               <img
                 src={product.productImage}
                 alt={product.name}
-                className="w-full max-h-64 object-cover rounded-lg border border-gray-200"
+                className="max-h-64 w-full rounded-2xl border border-border object-cover"
               />
             </div>
           )}
@@ -166,7 +166,7 @@ export default function ProductDetailsModal({
           {/* Description */}
           <div className="mb-6">
             <h3 className="text-sm font-medium text-muted-foreground mb-2">Description</h3>
-            <p className="text-gray-900">{product.description || '—'}</p>
+            <p className="text-foreground">{product.description || '—'}</p>
           </div>
 
           <Separator />
@@ -181,10 +181,10 @@ export default function ProductDetailsModal({
               return (
                 <div
                   key={field.key}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-gray-50"
+                  className="flex items-start gap-3 rounded-xl border border-border/60 bg-cream/60 p-3"
                 >
-                  <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
+                  <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-brand-soft flex items-center justify-center ring-1 ring-inset ring-brand/15">
+                    <Icon className="w-4 h-4 text-accent-foreground" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-muted-foreground">{field.label}</p>
@@ -203,7 +203,7 @@ export default function ProductDetailsModal({
                           title={copiedField === value ? 'Copied!' : 'Copy'}
                         >
                           {copiedField === value ? (
-                            <Check className="w-3 h-3 text-green-500" />
+                            <Check className="w-3 h-3 text-success" />
                           ) : (
                             <Copy className="w-3 h-3" />
                           )}
@@ -220,7 +220,7 @@ export default function ProductDetailsModal({
 
       {/* QR Code Modal */}
       {showQR && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setShowQR(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-solid/45 p-4 backdrop-blur-sm" onClick={() => setShowQR(false)}>
           <QRCodeGenerator
             productId={product.productId}
             productName={product.name}

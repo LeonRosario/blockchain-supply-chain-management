@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Sparkles,
   Truck,
+  Workflow,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/common';
 
@@ -75,18 +76,21 @@ const FEATURES = [
     title: 'Recorded at every step',
     description:
       'Products, shipments, and custody changes stay in an auditable trail.',
+    tile: 'bg-brand-soft text-accent-foreground',
   },
   {
     icon: ShieldCheck,
     title: 'Verification, not decoration',
     description:
       'A product is only marked verified when the blockchain service confirms it.',
+    tile: 'bg-mint-soft text-success',
   },
   {
     icon: Truck,
     title: 'Built for handoffs',
     description:
       'Follow goods from manufacturer to distributor to retailer without losing context.',
+    tile: 'bg-sky-soft text-info',
   },
 ];
 
@@ -109,10 +113,10 @@ function NetworkBackdrop() {
             <motion.path
               key={`${from}-${to}`}
               d={`M ${start.x} ${start.y} L ${end.x} ${end.y}`}
-              stroke="white"
+              stroke="hsl(var(--primary))"
               strokeWidth={0.16}
-              initial={reduce ? { opacity: 0.12 } : { pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.12 }}
+              initial={reduce ? { opacity: 0.2 } : { pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.2 }}
               transition={{
                 duration: 1.4,
                 delay: reduce ? 0 : index * 0.03,
@@ -126,12 +130,12 @@ function NetworkBackdrop() {
       {NETWORK_NODES.map((node, index) => (
         <motion.span
           key={`${node.x}-${node.y}`}
-          className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-[0_0_12px_rgba(255,255,255,0.35)]"
+          className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/70 shadow-[0_0_12px_hsl(var(--primary)/0.35)]"
           style={{ left: `${node.x}%`, top: `${node.y}%` }}
           animate={
             reduce
               ? undefined
-              : { opacity: [0.18, 0.8, 0.18], scale: [1, 1.35, 1] }
+              : { opacity: [0.25, 0.9, 0.25], scale: [1, 1.35, 1] }
           }
           transition={{
             duration: 4.5 + (index % 5),
@@ -149,15 +153,15 @@ function AuthHero() {
   const reduce = useReducedMotion();
 
   return (
-    <aside className="relative hidden overflow-hidden bg-[hsl(222_47%_7%)] text-white lg:flex lg:flex-col">
-      {/* Ambient accents */}
+    <aside className="relative hidden overflow-hidden border-r border-border bg-cream text-foreground lg:flex lg:flex-col">
+      {/* Ambient pastel accents */}
       <div
         aria-hidden="true"
-        className="absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-primary/25 blur-3xl"
+        className="absolute -left-28 top-1/4 h-96 w-96 rounded-full bg-brand-soft blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-teal-400/15 blur-3xl"
+        className="absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-sun-soft blur-3xl"
       />
       <NetworkBackdrop />
 
@@ -165,34 +169,39 @@ function AuthHero() {
         <div>
           <Link
             to="/"
-            className="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[hsl(222_47%_7%)]"
-            aria-label="SupplyChain home"
+            className="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+            aria-label="ChainFlow home"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl gradient-accent shadow-glow">
-              <ShieldCheck className="h-5 w-5" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-ink/5 bg-sun text-ink-solid shadow-[0_10px_22px_-12px_rgb(255_216_111_/_0.95)]">
+              <Workflow className="h-5 w-5" />
             </span>
-            <span className="text-lg font-bold tracking-tight">SupplyChain</span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-lg font-semibold tracking-tight">ChainFlow</span>
+              <span className="mt-1 font-mono text-[8px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Supply chain OS
+              </span>
+            </span>
           </Link>
 
           <div className="mt-14 max-w-md">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
-              <Sparkles className="h-3.5 w-3.5 text-teal-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-foreground shadow-soft">
+              <Sparkles className="h-3.5 w-3.5 text-warning" />
               Blockchain-backed traceability
             </span>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight xl:text-5xl">
+            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.035em] xl:text-[3.4rem]">
               Every product,
               <br />
-              <span className="bg-gradient-to-r from-sky-300 via-indigo-300 to-teal-300 bg-clip-text text-transparent">
+              <span className="font-serif-accent font-normal text-brand">
                 accounted for.
               </span>
             </h1>
-            <p className="mt-5 text-sm leading-relaxed text-white/65 xl:text-base">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground xl:text-base">
               A single workspace for product records, shipment tracking, custody
               handoffs, and blockchain verification reference checks.
             </p>
           </div>
 
-          <ul className="mt-10 space-y-5">
+          <ul className="mt-10 space-y-3">
             {FEATURES.map((feature, index) => (
               <motion.li
                 key={feature.title}
@@ -203,14 +212,14 @@ function AuthHero() {
                   delay: 0.15 + index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex gap-3.5"
+                className="flex gap-3.5 rounded-2xl border border-border bg-card/80 p-3.5 shadow-soft backdrop-blur-sm"
               >
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-teal-300">
+                <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${feature.tile}`}>
                   <feature.icon className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold">{feature.title}</p>
-                  <p className="mt-0.5 max-w-sm text-xs leading-relaxed text-white/55">
+                  <p className="font-display text-sm font-semibold">{feature.title}</p>
+                  <p className="mt-0.5 max-w-sm text-xs leading-relaxed text-muted-foreground">
                     {feature.description}
                   </p>
                 </div>
@@ -219,24 +228,24 @@ function AuthHero() {
           </ul>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">
+        <div className="mt-10 rounded-2xl border border-border bg-card/85 p-4 shadow-soft backdrop-blur-md">
+          <p className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             Custody flow
           </p>
-          <div className="mt-3 flex items-center gap-2 text-xs font-medium text-white/80">
-            <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5">
+          <div className="mt-3 flex items-center gap-2 text-xs font-semibold">
+            <span className="rounded-xl border border-brand/20 bg-brand-soft px-2.5 py-1.5 text-accent-foreground">
               Manufacturer
             </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-primary/70 to-teal-400/60" />
-            <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5">
+            <span className="h-px flex-1 bg-gradient-to-r from-brand/70 to-sky/60" />
+            <span className="rounded-xl border border-sky/30 bg-sky-soft px-2.5 py-1.5 text-info">
               Distributor
             </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-teal-400/60 to-violet-400/50" />
-            <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5">
+            <span className="h-px flex-1 bg-gradient-to-r from-sky/60 to-sun/70" />
+            <span className="rounded-xl border border-sun/50 bg-sun-soft px-2.5 py-1.5 text-warning">
               Retailer
             </span>
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-white/45">
+          <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
             Each handoff can carry its own record. Trust comes from the recorded
             trail, not from the interface.
           </p>
@@ -260,21 +269,25 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
       <div className="relative flex min-h-screen flex-col overflow-hidden">
         <div
           aria-hidden="true"
-          className="surface-grid pointer-events-none absolute inset-0 opacity-50"
+          className="surface-grid pointer-events-none absolute inset-0 opacity-40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-soft/80 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-sun-soft/80 blur-3xl"
         />
 
         <header className="relative z-10 flex shrink-0 items-center justify-between px-4 py-4 sm:px-6">
           <Link
             to="/"
-            className="group inline-flex items-center gap-2 rounded-lg py-1 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label="Back to SupplyChain home"
+            className="group inline-flex items-center gap-2 rounded-xl py-1 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            aria-label="Back to ChainFlow home"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg gradient-accent text-white shadow-sm lg:hidden">
-              <ShieldCheck className="h-4 w-4" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/5 bg-sun text-ink-solid shadow-soft lg:hidden">
+              <Workflow className="h-4 w-4" />
             </span>
             <ArrowLeft
               className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:-translate-x-0.5"

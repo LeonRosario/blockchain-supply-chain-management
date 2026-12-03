@@ -15,16 +15,16 @@ import {
 } from './serviceHelpers';
 
 const CATEGORY_COLORS = [
-  '#3b82f6',
-  '#22c55e',
-  '#8b5cf6',
-  '#f97316',
-  '#ec4899',
-  '#06b6d4',
-  '#eab308',
-  '#84cc16',
-  '#ef4444',
-  '#6366f1',
+  '#9886fe',
+  '#2bd886',
+  '#d886fe',
+  '#ffd86f',
+  '#7ce1ff',
+  '#c9ff85',
+  '#feef79',
+  '#ccbdf4',
+  '#f06a6f',
+  '#b07bfe',
 ];
 
 function monthKey(date: Date): string {

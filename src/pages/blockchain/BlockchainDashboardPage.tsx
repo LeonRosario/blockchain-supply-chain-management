@@ -36,6 +36,7 @@ import {
   EmptyState,
   ErrorMessage,
   InfoField,
+  PageHeader,
   StatusBadge,
   TableSkeleton,
 } from '@/components/common';
@@ -113,27 +114,25 @@ export default function BlockchainDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Blockchain</h1>
-          <p className="mt-1 text-muted-foreground">
-            Inspect blockchain service status, transaction references, and product
-            verification.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={load} disabled={isLoading}>
-            <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
-          <Button asChild>
-            <Link to="/blockchain/transactions">
-              <Boxes className="mr-2 h-4 w-4" />
-              View transactions
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Blockchain"
+        title="Ledger overview"
+        description="Inspect blockchain service status, transaction references, and product verification."
+        actions={
+          <>
+            <Button variant="outline" onClick={load} disabled={isLoading}>
+              <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+            <Button asChild>
+              <Link to="/blockchain/transactions">
+                <Boxes className="mr-2 h-4 w-4" />
+                View transactions
+              </Link>
+            </Button>
+          </>
+        }
+      />
 
       {isDemo && (
         <DemoDataBanner
@@ -156,29 +155,29 @@ export default function BlockchainDashboardPage() {
           title="Transactions"
           value={stats?.totalTransactions ?? 0}
           icon={Link2}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="Confirmed"
           value={stats?.successfulTransactions ?? 0}
           icon={CheckCircle2}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
         <StatsCard
           title="Pending"
           value={stats?.pendingTransactions ?? 0}
           icon={Clock}
-          iconColor="text-amber-600"
-          bgColor="bg-amber-50"
+          iconColor="text-warning"
+          bgColor="bg-sun-soft"
         />
         <StatsCard
           title="Failed"
           value={stats?.failedTransactions ?? 0}
           icon={XCircle}
-          iconColor="text-red-600"
-          bgColor="bg-red-50"
+          iconColor="text-danger"
+          bgColor="bg-danger/10"
         />
       </div>
 
@@ -196,29 +195,50 @@ export default function BlockchainDashboardPage() {
                 <AreaChart data={volume} margin={{ top: 8, right: 12, bottom: 0, left: -18 }}>
                   <defs>
                     <linearGradient id="txTotal" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.32} />
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="hsl(var(--chart-4))" stopOpacity={0.32} />
+                      <stop offset="95%" stopColor="hsl(var(--chart-4))" stopOpacity={0.02} />
                     </linearGradient>
                     <linearGradient id="txConfirmed" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#22c55e" stopOpacity={0.32} />
-                      <stop offset="95%" stopColor="#22c55e" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.32} />
+                      <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} />
-                  <YAxis allowDecimals={false} tickLine={false} axisLine={false} fontSize={12} />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="hsl(var(--border))"
+                    vertical={false}
+                  />
+                  <XAxis
+                    dataKey="label"
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }}
+                  />
                   <Tooltip
                     contentStyle={{
-                      borderRadius: 8,
-                      border: '1px solid #e5e7eb',
+                      borderRadius: 12,
+                      border: '1px solid hsl(var(--border))',
+                      background: 'hsl(var(--card))',
+                      color: 'hsl(var(--foreground))',
                       fontSize: 12,
+                      boxShadow: '0 18px 40px -24px rgba(18, 10, 11, 0.4)',
+                    }}
+                    labelStyle={{
+                      color: 'hsl(var(--muted-foreground))',
+                      fontWeight: 600,
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="total"
                     name="All transactions"
-                    stroke="#3b82f6"
+                    stroke="hsl(var(--chart-4))"
                     strokeWidth={2}
                     fill="url(#txTotal)"
                   />
@@ -226,7 +246,7 @@ export default function BlockchainDashboardPage() {
                     type="monotone"
                     dataKey="confirmed"
                     name="Confirmed"
-                    stroke="#22c55e"
+                    stroke="hsl(var(--chart-2))"
                     strokeWidth={2}
                     fill="url(#txConfirmed)"
                   />
@@ -245,7 +265,7 @@ export default function BlockchainDashboardPage() {
             <CardTitle>Network status</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-xl border border-border/70 bg-muted/20 p-3">
               <span className="text-sm text-muted-foreground">Connection</span>
               <StatusBadge
                 label={
@@ -317,7 +337,7 @@ export default function BlockchainDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/70 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     <th className="px-3 py-3 font-medium">Transaction</th>
                     <th className="px-3 py-3 font-medium">Type</th>
                     <th className="px-3 py-3 font-medium">Product</th>
@@ -326,15 +346,15 @@ export default function BlockchainDashboardPage() {
                     <th className="px-3 py-3 text-right font-medium">View</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/50">
                   {recent.map((transaction) => {
                     const meta = getTransactionStatusMeta(transaction.status);
                     return (
-                      <tr key={transaction.id} className="hover:bg-muted/40">
+                      <tr key={transaction.id} className="hover:bg-brand-soft/25">
                         <td className="px-3 py-3">
                           <Link
                             to={`/blockchain/transactions/${transaction.id}`}
-                            className="font-mono text-primary hover:underline"
+                            className="font-mono text-accent-foreground hover:underline"
                             title={transaction.txHash}
                           >
                             {shortHash(transaction.txHash)}
@@ -384,11 +404,11 @@ export default function BlockchainDashboardPage() {
       <Card>
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="rounded-lg bg-info/10 p-3 text-info">
+            <div className="rounded-xl bg-sky-soft p-3 text-info">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-semibold">Authenticity verification</h3>
+              <h3 className="font-display text-base font-semibold">Authenticity verification</h3>
               <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
                 Product verification only reports “verified” when a live blockchain
                 service explicitly confirms the product. If the service is unavailable,

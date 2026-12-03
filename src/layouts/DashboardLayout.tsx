@@ -16,9 +16,9 @@ const PAGE_TITLES: Record<string, string> = {
   '/warehouses': 'Warehouses',
   '/distributors': 'Distributors',
   '/ownership-transfers': 'Ownership Transfers',
-  '/blockchain': 'Blockchain',
+  '/blockchain': 'Ledger Overview',
   '/blockchain/transactions': 'Blockchain Transactions',
-  '/blockchain/verify': 'Verify Product',
+  '/blockchain/verify': 'Verification',
   '/customer/history': 'Verification History',
   '/analytics': 'Analytics',
   '/users': 'User Management',
@@ -78,7 +78,7 @@ export default function DashboardLayout() {
           initial={{ scaleX: 0, opacity: 1 }}
           animate={{ scaleX: 1, opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-0.5 origin-left gradient-accent"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-1 origin-left bg-gradient-to-r from-sun via-brand to-orchid"
           aria-hidden="true"
         />
       )}
@@ -98,13 +98,17 @@ export default function DashboardLayout() {
         <main
           ref={mainRef}
           id="main-content"
-          className="flex-1 overflow-y-auto scrollbar-thin p-4 md:p-6 lg:p-8"
+          className="relative flex-1 overflow-y-auto scrollbar-thin p-4 sm:p-5 md:p-7 lg:p-8"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_55%_100%_at_70%_0%,hsl(var(--primary)/0.06),transparent_70%)]"
+          />
           <Suspense fallback={<RouteFallback />}>
             <AnimatePresence mode="wait" initial={false}>
               <PageTransition
                 key={location.pathname}
-                className="mx-auto w-full max-w-[1600px]"
+                className="relative mx-auto w-full max-w-[1500px]"
               >
                 {outlet}
               </PageTransition>

@@ -24,7 +24,7 @@ export default function Pagination({
   const end = Math.min(page * limit, total);
 
   return (
-    <div className="flex flex-col gap-3 border-t pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-t border-border pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground">
         Showing {start}–{end} of {total}
       </p>
@@ -33,7 +33,7 @@ export default function Pagination({
           <select
             value={limit}
             onChange={(event) => onLimitChange(Number(event.target.value))}
-            className="h-8 rounded-md border bg-background px-2 text-xs"
+            className="h-9 rounded-xl border border-input bg-card px-2.5 text-xs shadow-soft focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
             aria-label="Rows per page"
           >
             <option value={10}>10 / page</option>

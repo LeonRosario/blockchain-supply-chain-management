@@ -21,18 +21,18 @@ export default function NotFoundPage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand/15 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-teal-400/[0.07] blur-3xl"
+        className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-lime/20 blur-3xl"
       />
 
       <div className="relative w-full max-w-xl animate-in text-center fade-in-0 slide-in-from-bottom-2 duration-500">
         <div className="relative mx-auto mb-7 flex w-fit items-center justify-center">
           <span
             aria-hidden="true"
-            className="select-none bg-gradient-to-br from-primary via-indigo-500 to-teal-500 bg-clip-text text-[7rem] font-black leading-none tracking-tighter text-transparent opacity-20 sm:text-[8.5rem]"
+            className="select-none bg-gradient-to-br from-brand via-orchid to-sun bg-clip-text text-[7rem] font-black leading-none tracking-tighter text-transparent opacity-20 sm:text-[8.5rem]"
           >
             404
           </span>
@@ -45,7 +45,7 @@ export default function NotFoundPage() {
           Page not found
         </span>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
           This page does not exist
         </h1>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">

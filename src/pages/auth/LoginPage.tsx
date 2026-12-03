@@ -84,9 +84,10 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-      <Card className="border-border/70 bg-card/90 shadow-card backdrop-blur-sm">
+      <Card className="border-border bg-card shadow-card">
         <CardHeader className="pb-4">
-          <CardTitle className="text-xl">Sign in to your account</CardTitle>
+          <p className="eyebrow mb-1 text-muted-foreground">Welcome back</p>
+          <CardTitle className="text-2xl">Sign in to your account</CardTitle>
           <p className="text-sm text-muted-foreground">
             Use the credentials issued by your organisation.
           </p>
@@ -192,7 +193,7 @@ export default function LoginPage() {
             Don&apos;t have an account?{' '}
             <Link
               to="/auth/register"
-              className="font-medium text-primary hover:underline"
+              className="font-semibold text-accent-foreground hover:underline"
             >
               Create one
             </Link>

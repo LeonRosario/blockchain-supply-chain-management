@@ -23,6 +23,7 @@ import {
   EmptyState,
   ErrorMessage,
   Modal,
+  PageHeader,
   SearchInput,
   StatusBadge,
   TableSkeleton,
@@ -148,18 +149,17 @@ export default function WarehousesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Warehouses</h1>
-          <p className="mt-1 text-muted-foreground">
-            Manage storage facilities, capacity, contacts, and operating status.
-          </p>
-        </div>
-        <Button onClick={openCreate}>
-          <Plus className="mr-2 h-4 w-4" />
-          Add warehouse
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Supply chain"
+        title="Warehouses"
+        description="Manage storage facilities, capacity, contacts, and operating status."
+        actions={
+          <Button onClick={openCreate}>
+            <Plus className="mr-2 h-4 w-4" />
+            Add warehouse
+          </Button>
+        }
+      />
 
       {source === 'demo' && (
         <DemoDataBanner
@@ -173,29 +173,29 @@ export default function WarehousesPage() {
           title="Total warehouses"
           value={stats?.totalWarehouses ?? 0}
           icon={Building2}
-          iconColor="text-blue-600"
-          bgColor="bg-blue-50"
+          iconColor="text-info"
+          bgColor="bg-sky-soft"
         />
         <StatsCard
           title="Active facilities"
           value={stats?.activeWarehouses ?? 0}
           icon={WarehouseIcon}
-          iconColor="text-green-600"
-          bgColor="bg-green-50"
+          iconColor="text-success"
+          bgColor="bg-mint-soft"
         />
         <StatsCard
           title="Units stored"
           value={formatNumber(stats?.totalOccupied ?? 0)}
           icon={Gauge}
-          iconColor="text-violet-600"
-          bgColor="bg-violet-50"
+          iconColor="text-accent-foreground"
+          bgColor="bg-brand-soft"
         />
         <StatsCard
           title="Capacity utilization"
           value={`${utilization}%`}
           icon={Gauge}
-          iconColor="text-amber-600"
-          bgColor="bg-amber-50"
+          iconColor="text-warning"
+          bgColor="bg-sun-soft"
         />
       </div>
 
@@ -215,7 +215,7 @@ export default function WarehousesPage() {
               onChange={(event) =>
                 setStatus(event.target.value as WarehouseStatus | 'all')
               }
-              className="h-9 rounded-md border bg-background px-3 text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-3 text-sm shadow-sm transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
               aria-label="Filter warehouses by status"
             >
               <option value="all">All statuses</option>
@@ -274,14 +274,14 @@ export default function WarehousesPage() {
                 return (
                   <div
                     key={warehouse.id}
-                    className="flex flex-col rounded-xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
+                    className="group flex flex-col rounded-2xl border border-border/70 bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-mono text-xs text-muted-foreground">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                           {warehouse.code}
                         </p>
-                        <h3 className="mt-1 truncate text-base font-semibold">
+                        <h3 className="mt-1.5 truncate font-display text-base font-semibold">
                           {warehouse.name}
                         </h3>
                       </div>
@@ -312,10 +312,10 @@ export default function WarehousesPage() {
                         <div
                           className={`h-full rounded-full ${
                             usage >= 90
-                              ? 'bg-red-500'
+                              ? 'bg-danger'
                               : usage >= 70
-                                ? 'bg-amber-500'
-                                : 'bg-primary'
+                                ? 'bg-warning'
+                                : 'bg-mint'
                           }`}
                           style={{ width: `${usage}%` }}
                         />
@@ -326,7 +326,7 @@ export default function WarehousesPage() {
                       Status: {titleCase(warehouse.status)}
                     </p>
 
-                    <div className="mt-4 flex gap-2 border-t pt-4">
+                    <div className="mt-4 flex gap-2 border-t border-border/60 pt-4">
                       <Button
                         variant="outline"
                         size="sm"
@@ -348,7 +348,7 @@ export default function WarehousesPage() {
 
           <p className="mt-4 text-xs text-muted-foreground">
             Looking for stock levels?{' '}
-            <Link to="/inventory" className="text-primary hover:underline">
+            <Link to="/inventory" className="text-accent-foreground hover:underline">
               Open inventory
             </Link>
             .
