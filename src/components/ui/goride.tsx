@@ -2226,38 +2226,43 @@ const HeroCopy = ({ reduceMotion, start }: HeroCopyProps) => {
   // Each part comes in a beat after the last; under reduced motion everything is simply there
   const at = (delay: number) => (reduceMotion ? 0 : start + delay)
 
+  const phraseCount = COPY.phrases.length
+  const phraseEvery = COPY.phraseEvery
+  const cities = LIVE.cities
+  const tickEvery = LIVE.every
+
   // The yellow line rolls on to its next phrase, starting once the hero has come in
   useEffect(() => {
     const root = rootRef.current
 
-    if (reduceMotion || !root || COPY.phrases.length < 2) return
+    if (reduceMotion || !root || phraseCount < 2) return
 
-    return repeatWhileShown(root, COPY.phraseEvery * 1000, (start + 1.4 + COPY.phraseEvery) * 1000, () =>
-      setPhrase(value => (value + 1) % COPY.phrases.length)
+    return repeatWhileShown(root, phraseEvery * 1000, (start + 1.4 + phraseEvery) * 1000, () =>
+      setPhrase(value => (value + 1) % phraseCount)
     )
-  }, [reduceMotion, start])
+  }, [reduceMotion, start, phraseCount, phraseEvery])
 
   // The ticker moves to the next city now and then, and its count drifts the way live traffic does
   useEffect(() => {
     const root = rootRef.current
 
-    if (reduceMotion || !root || LIVE.cities.length < 2) return
+    if (reduceMotion || !root || cities.length < 2) return
 
     let tick = 0
 
-    return repeatWhileShown(root, (LIVE.every / 3) * 1000, (LIVE.every / 3) * 1000, () => {
+    return repeatWhileShown(root, (tickEvery / 3) * 1000, (tickEvery / 3) * 1000, () => {
       tick++
 
       if (tick % 3 === 0) {
-        const next = Math.floor(tick / 3) % LIVE.cities.length
+        const next = Math.floor(tick / 3) % cities.length
 
         setCity(next)
-        setRides(LIVE.cities[next].rides)
+        setRides(cities[next].rides)
       } else {
         setRides(value => value + Math.round(Math.random() * 14) - 4)
       }
     })
-  }, [reduceMotion])
+  }, [reduceMotion, cities, tickEvery])
 
   return (
     <div ref={rootRef} className='gr-copy pointer-events-auto relative z-10 flex flex-col items-start'>
@@ -2346,12 +2351,12 @@ const HeroCopy = ({ reduceMotion, start }: HeroCopyProps) => {
 
       {/* Where to get it, as a caption under the buttons rather than loose icons beside them */}
       <m.p {...rise(at(0.48), ready)} className='text-gr-ink/55 mt-3.5 flex items-center gap-1 pl-0.5 text-[13px]'>
-        Available on
+        <span className='max-[359px]:hidden'>Available on</span>
         {COPY.stores.map((store, index) => {
           const Icon = store.id === 'android' ? GoridePlayIcon : GorideAppleIcon
 
           return (
-            <span key={store.id} className='flex items-center gap-1'>
+            <span key={store.id} className='flex items-center gap-1 whitespace-nowrap'>
               {index > 0 && <span aria-hidden>·</span>}
               <a
                 href={store.href}
@@ -3543,11 +3548,11 @@ const BLOCK_CSS = `@layer theme, base, components, utilities;
 
 /* Utilities for the block's own colour and font tokens, written out because this file is not compiled by Tailwind */
 @layer utilities {
-  .bg-gr-accent\/10{background-color:color-mix(in oklab, var(--gr-accent) 10%, transparent)}
+  .bg-gr-accent\\/10{background-color:color-mix(in oklab, var(--gr-accent) 10%, transparent)}
   .bg-gr-accent{background-color:var(--gr-accent)}
   .bg-gr-card{background-color:var(--gr-card)}
-  .bg-gr-ink\/10{background-color:color-mix(in oklab, var(--gr-ink) 10%, transparent)}
-  .bg-gr-ink\/15{background-color:color-mix(in oklab, var(--gr-ink) 15%, transparent)}
+  .bg-gr-ink\\/10{background-color:color-mix(in oklab, var(--gr-ink) 10%, transparent)}
+  .bg-gr-ink\\/15{background-color:color-mix(in oklab, var(--gr-ink) 15%, transparent)}
   .bg-gr-ink{background-color:var(--gr-ink)}
   .bg-gr-page{background-color:var(--gr-page)}
   .bg-gr-panel{background-color:var(--gr-panel)}
@@ -3556,18 +3561,18 @@ const BLOCK_CSS = `@layer theme, base, components, utilities;
   .fill-gr-accent{fill:var(--gr-accent)}
   .font-gr-display{font-family:'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif}
   .font-gr-sans{font-family:'Figtree', ui-sans-serif, system-ui, sans-serif}
-  .hover\:bg-gr-ink\/5:hover{background-color:color-mix(in oklab, var(--gr-ink) 5%, transparent)}
-  .hover\:bg-gr-panel:hover{background-color:var(--gr-panel)}
-  .hover\:border-gr-ink\/30:hover{border-color:color-mix(in oklab, var(--gr-ink) 30%, transparent)}
-  .hover\:text-gr-ink:hover{color:var(--gr-ink)}
+  .hover\\:bg-gr-ink\\/5:hover{background-color:color-mix(in oklab, var(--gr-ink) 5%, transparent)}
+  .hover\\:bg-gr-panel:hover{background-color:var(--gr-panel)}
+  .hover\\:border-gr-ink\\/30:hover{border-color:color-mix(in oklab, var(--gr-ink) 30%, transparent)}
+  .hover\\:text-gr-ink:hover{color:var(--gr-ink)}
   .text-gr-accent{color:var(--gr-accent)}
   .text-gr-grey{color:var(--gr-grey)}
-  .text-gr-ink\/25{color:color-mix(in oklab, var(--gr-ink) 25%, transparent)}
-  .text-gr-ink\/55{color:color-mix(in oklab, var(--gr-ink) 55%, transparent)}
-  .text-gr-ink\/60{color:color-mix(in oklab, var(--gr-ink) 60%, transparent)}
-  .text-gr-ink\/65{color:color-mix(in oklab, var(--gr-ink) 65%, transparent)}
-  .text-gr-ink\/70{color:color-mix(in oklab, var(--gr-ink) 70%, transparent)}
-  .text-gr-ink\/75{color:color-mix(in oklab, var(--gr-ink) 75%, transparent)}
+  .text-gr-ink\\/25{color:color-mix(in oklab, var(--gr-ink) 25%, transparent)}
+  .text-gr-ink\\/55{color:color-mix(in oklab, var(--gr-ink) 55%, transparent)}
+  .text-gr-ink\\/60{color:color-mix(in oklab, var(--gr-ink) 60%, transparent)}
+  .text-gr-ink\\/65{color:color-mix(in oklab, var(--gr-ink) 65%, transparent)}
+  .text-gr-ink\\/70{color:color-mix(in oklab, var(--gr-ink) 70%, transparent)}
+  .text-gr-ink\\/75{color:color-mix(in oklab, var(--gr-ink) 75%, transparent)}
   .text-gr-ink{color:var(--gr-ink)}
 }
 `
