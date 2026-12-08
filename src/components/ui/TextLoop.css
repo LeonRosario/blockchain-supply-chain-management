@@ -1,0 +1,37 @@
+.text-loop {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.text-loop--draggable {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.text-loop-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.text-loop-text {
+  user-select: none;
+}
+
+.text-loop-measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Footer ribbon: keep the band shallow while the line path stays centered.
+   The height scales with width so the tilted ribbon is never clipped. */
+.text-loop--footer {
+  height: clamp(132px, 14.6vw, 300px);
+}
+
+.text-loop--footer .text-loop-svg {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
