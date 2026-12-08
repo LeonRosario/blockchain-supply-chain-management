@@ -69,7 +69,7 @@ export default function ChainFlowHero() {
       }}
       copy={{
         headline: 'Every shipment,',
-        phrases: ['on one ledger.', 'in real time.', 'from origin.', 'verified at the door.'],
+        phrases: ['on one ledger.', 'in real time.', 'from origin.', 'at the door.'],
         phraseEvery: 2.8,
         lede: 'See your network move live. Tap the city to set a destination, then hold to dispatch a verified shipment.',
         primary,
