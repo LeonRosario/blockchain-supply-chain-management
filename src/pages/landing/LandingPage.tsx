@@ -18,6 +18,8 @@ import {
   Workflow,
 } from 'lucide-react';
 import { Button, Card, CardContent } from '@/components/ui';
+import TextLoop from '@/components/ui/TextLoop';
+import ChainDealSection from '@/components/landing/ChainDealSection';
 import ChainFlowHero from '@/components/landing/ChainFlowHero';
 import { FadeIn, StaggerItem, StaggerList } from '@/components/motion';
 import { useAuth } from '@/hooks';
@@ -124,7 +126,7 @@ export default function LandingPage() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="overflow-hidden bg-card text-foreground">
+    <div className="overflow-x-clip bg-card text-foreground">
       {/* Hero */}
       <ChainFlowHero />
 
@@ -213,6 +215,9 @@ export default function LandingPage() {
           </div>
         </FadeIn>
       </section>
+
+      {/* Four moves, dealt into place */}
+      <ChainDealSection />
 
       {/* Capabilities */}
       <section id="capabilities" className="scroll-mt-24 px-4 pb-20 sm:px-6 lg:pb-28">
@@ -406,30 +411,53 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-cream px-4 py-10 sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sun text-ink-solid">
-                <Workflow className="h-4 w-4" />
-              </span>
-              ChainFlow
-            </p>
-            <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
-              Blockchain results are only shown when a live verification service confirms
-              them.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-            <Link to="/verify" className="text-muted-foreground transition-colors hover:text-foreground">
-              Verify product
-            </Link>
-            <Link to="/auth/login" className="text-muted-foreground transition-colors hover:text-foreground">
-              Sign in
-            </Link>
-            <Link to="/auth/register" className="text-muted-foreground transition-colors hover:text-foreground">
-              Create account
-            </Link>
+      <footer className="border-t border-border bg-cream">
+        <div className="relative overflow-hidden border-b border-border/70 bg-ink-solid">
+          <TextLoop
+            text="Every link, verified"
+            shape="line"
+            speed={70}
+            direction="forward"
+            separator="✦"
+            tilt={-2.5}
+            fontSize={46}
+            fontWeight={800}
+            letterSpacing={2}
+            uppercase
+            color="#120a0b"
+            ribbon
+            ribbonColor="#9886fe"
+            ribbonWidth={86}
+            edgeFade={0.12}
+            pauseOnHover
+            className="text-loop--footer"
+          />
+        </div>
+        <div className="px-4 py-10 sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sun text-ink-solid">
+                  <Workflow className="h-4 w-4" />
+                </span>
+                ChainFlow
+              </p>
+              <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
+                Blockchain results are only shown when a live verification service confirms
+                them.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+              <Link to="/verify" className="text-muted-foreground transition-colors hover:text-foreground">
+                Verify product
+              </Link>
+              <Link to="/auth/login" className="text-muted-foreground transition-colors hover:text-foreground">
+                Sign in
+              </Link>
+              <Link to="/auth/register" className="text-muted-foreground transition-colors hover:text-foreground">
+                Create account
+              </Link>
+            </div>
           </div>
         </div>
       </footer>
