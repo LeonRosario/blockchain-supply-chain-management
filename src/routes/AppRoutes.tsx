@@ -3,7 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 
 // Guards
 import ProtectedRoute from './ProtectedRoute';
-import PublicRoute from './PublicRoute';
 import RoleRoute from './RoleRoute';
 
 // Layouts stay in the main bundle so the shell never flashes during
@@ -82,11 +81,9 @@ export default function AppRoutes() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
-      {/* ── Auth (redirects when already signed in) ─────────────────── */}
-      <Route element={<PublicRoute />}>
-        <Route path="/auth/login" element={<LoginPage />} />
-        <Route path="/auth/register" element={<RegisterPage />} />
-      </Route>
+      {/* ── Auth (each screen owns its post-auth redirect) ───────────── */}
+      <Route path="/auth/login" element={<LoginPage />} />
+      <Route path="/auth/register" element={<RegisterPage />} />
 
       {/* ── Authenticated shell ─────────────────────────────────────── */}
       <Route element={<ProtectedRoute />}>
