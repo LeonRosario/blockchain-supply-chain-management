@@ -20,7 +20,7 @@ import {
 import { Button, Card, CardContent } from '@/components/ui';
 import TextLoop from '@/components/ui/TextLoop';
 import ChainDealSection from '@/components/landing/ChainDealSection';
-import ChainFlowHero from '@/components/landing/ChainFlowHero';
+import ProvablyHero from '@/components/landing/ProvablyHero';
 import { FadeIn, StaggerItem, StaggerList } from '@/components/motion';
 import { useAuth } from '@/hooks';
 
@@ -128,7 +128,7 @@ export default function LandingPage() {
   return (
     <div className="overflow-x-clip bg-card text-foreground">
       {/* Hero */}
-      <ChainFlowHero />
+      <ProvablyHero />
 
       {/* From origin to destination */}
       <section
