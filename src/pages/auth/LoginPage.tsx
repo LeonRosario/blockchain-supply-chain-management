@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Workflow } from 'lucide-react';
 import { AuthComponent, type SignInPayload } from '@/components/ui/sign-up';
@@ -24,13 +24,13 @@ export default function LoginPage() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
-  const hasSubmittedRef = useRef(false);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const from =
     (location.state as { from?: Location })?.from?.pathname ?? '/dashboard';
 
   const handleSignIn = async (payload: SignInPayload) => {
-    hasSubmittedRef.current = true;
+    setHasSubmitted(true);
     try {
       await login({ email: payload.email, password: payload.password });
     } catch (error) {
@@ -39,7 +39,7 @@ export default function LoginPage() {
   };
 
   if (isLoading) return <GlobalSpinner />;
-  if (isAuthenticated && !hasSubmittedRef.current) {
+  if (isAuthenticated && !hasSubmitted) {
     return <Navigate to={from} replace />;
   }
 
